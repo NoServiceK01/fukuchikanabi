@@ -713,7 +713,7 @@ body.sh-open #svc{z-index:6}
 <div class="bar" id="pnotebar" style="padding-top:2px"><span id="pnote" class="mute"></span></div>
 <details class="pfilters"><summary>絞り込み（時刻・編成）</summary><div class="bar" style="padding:0 0 8px;flex-direction:column;align-items:stretch;gap:8px"><label class="mute" style="display:flex;align-items:center;gap:4px">時刻<input id="pftime" type="time" style="width:6.5em" aria-label="時刻(から)">〜<input id="pttime" type="time" style="width:6.5em" aria-label="時刻(まで)"></label><div id="pfmc" class="fmcks" aria-label="編成で絞り込む"></div><span id="pmeta" class="mute"></span></div></details>
 <div id="pbody" style="padding:0 14px 100px"></div></section></section>
-<section id="dg" class="hide"><div class="bar" style="padding-bottom:0"><div class="seg pill" role="group" aria-label="横の倍率"><span class="seg-lab">横</span><button id="dgminus" type="button" aria-label="横を縮小">－</button><button id="dgplus" type="button" aria-label="横を拡大">＋</button></div><div class="seg pill" role="group" aria-label="縦の倍率"><span class="seg-lab">縦</span><button id="dgminusv" type="button" aria-label="縦を縮小">－</button><button id="dgplusv" type="button" aria-label="縦を拡大">＋</button></div><button id="dgreset">100%</button><button id="dgnow">今</button><span class="dg-sw"><span>列車番号</span><button id="dgnum" type="button" class="tsw on" role="switch" aria-checked="true" aria-label="列車番号"><i></i></button></span><span class="dg-sw"><span>全画面</span><button id="dgfull" type="button" class="tsw" role="switch" aria-checked="false" aria-label="全画面"><i></i></button></span><span id="dgmeta" class="mute" style="margin-left:auto"></span></div>
+<section id="dg" class="hide"><div class="bar" style="padding-bottom:0"><div class="seg pill" role="group" aria-label="横の倍率"><span class="seg-lab">横</span><button id="dgminus" type="button" aria-label="横を縮小">－</button><button id="dgplus" type="button" aria-label="横を拡大">＋</button></div><div class="seg pill" role="group" aria-label="縦の倍率"><span class="seg-lab">縦</span><button id="dgminusv" type="button" aria-label="縦を縮小">－</button><button id="dgplusv" type="button" aria-label="縦を拡大">＋</button></div><button id="dgreset">100%</button><button id="dgnow">今</button><span class="dg-sw"><span>リアルタイム</span><button id="dgrt" type="button" class="tsw on" role="switch" aria-checked="true" aria-label="リアルタイム"><i></i></button></span><span class="dg-sw"><span>列車番号</span><button id="dgnum" type="button" class="tsw on" role="switch" aria-checked="true" aria-label="列車番号"><i></i></button></span><span class="dg-sw"><span>全画面</span><button id="dgfull" type="button" class="tsw" role="switch" aria-checked="false" aria-label="全画面"><i></i></button></span><span id="dgmeta" class="mute" style="margin-left:auto"></span></div>
 <div id="dgwrap"><div id="dgtop"><div id="dgcorner"></div><div id="dgthead"><div id="dgtheadIn"></div></div></div><div id="dgmid"><div id="dgside"><div id="dgsideIn"></div></div><div id="dgscroll"><div id="dgzoom"><svg id="dgsvg" role="img" aria-label="ダイヤグラム"></svg></div></div></div></div></section>
 <section id="fv" class="hide"><div class="bar"><input id="fq" type="search" placeholder="編成番号・形式・所属・車号で検索" aria-label="編成を検索" style="flex:1;min-width:0"><button id="fadm" class="hide">編成を管理</button></div><div id="fl" style="padding:0 14px 100px"></div></section>
 <div id="gm" class="hide"><div class="bar" style="padding-bottom:0"><button id="gmback">‹ 通過時刻表に戻る</button><b style="font-size:16px">地図から地点を選ぶ</b></div>
@@ -764,6 +764,7 @@ body.sh-open #svc{z-index:6}
     <div class="subcontrols" style="border-top:1px dashed var(--border)">
       <label class="toggle"><input type="checkbox" id="chkTrains" checked> 列車を表示</label>
       <label class="toggle"><input type="checkbox" id="chkXray" checked> 3Dで地下の列車を見せる</label>
+      <label class="opacity">建物の透明度 <input type="range" id="bldgTranspRange" min="10" max="95" value="70" aria-label="建物の透明度"> <span id="bldgTranspVal">70%</span></label>
     </div>
     <div class="subcontrols" style="border-top:1px dashed var(--border)">
       <span>表示</span>
@@ -1005,7 +1006,12 @@ function where(tr,t){
   let t1=tr.t1; // 終着が地下鉄の駅なら、秒換算の到着まで走っている
   {const b=tr.route[tr.ls];if(b.s<=19&&sec){const sc=sec.times.get(pk(b.s));if(sc&&sc.a!=null)t1=sc.a}}
   if(t<tr.t0){ // 前の列車と駅でつながっているなら、前の列車が終着に着いてから出発まで、始発駅で次の列車として待機する(入出庫の連携は車庫に入るので表示しない)
-    const p=tr.pv;if(p&&p.nx===tr&&!(p.A.depot&&p.A.depot.code)&&t>p.t1){const x=tr.route[tr.si[0]];return{p:pp(x.s),at:x.s,tk:x.tk,k:0,sp:pp(x.s),stk:x.tk,ss:x.s,ta:p.t1,wait:true}}
+    const p=tr.pv;if(p&&p.nx===tr&&!(p.A.depot&&p.A.depot.code)){
+      // 前の列車の到着も秒換算で見る: 終着が地下鉄の駅なら秒換算の
+      // 到着まで走っているのに、ファイルの分だけで待機表示を始めると、
+      // まだ着いていない列車と待機中の次の列車が両方出て増殖して見えた
+      let pt1=p.t1;{const b=p.route[p.ls];if(b.s<=19){const scp=secFit(p);if(scp){const sc=scp.times.get(pk(b.s));if(sc&&sc.a!=null)pt1=sc.a}}}
+      if(t>pt1){const x=tr.route[tr.si[0]];return{p:pp(x.s),at:x.s,tk:x.tk,k:0,sp:pp(x.s),stk:x.tk,ss:x.s,ta:pt1,wait:true}}}
     return null}
   if(t>t1)return null;const R=tr.route,si=tr.si;
   for(let k=0;k<si.length;k++){const x=R[si[k]],e=eff(x),tt=x.s<=19?t:tMin;
@@ -1165,7 +1171,7 @@ $('#map').addEventListener('pointerup',e=>{if(!pd)return;const mv=Math.hypot(e.c
   const q=t&&t.closest('[data-st]');if(q){selIds=new Set();lastHtml=null;stI=+q.dataset.st;showView('tt','st');draw();return} // 駅をタップすると、時刻表(駅時刻表)に飛ぶ
   const pick=pickPt(e);if(pick){ptEdge=pick.edge.key;ptFrac=pick.frac;showView('tt','pt')}}); // 駅と駅のあいだをタップすると、時刻表(通過時刻表)に飛ぶ
 let liveT1=-1; // リアルタイムで、最後に表示した「秒」
-setInterval(()=>{if(M&&live&&!$('#mn').classList.contains('hide')){const m=Math.floor(nowSvc().T);if(m!==liveT1){liveT1=m;T=(m>=M.lo&&m<=M.hi)?m:M.lo;draw()}}},1000); // 在線位置は1秒ごとに更新する(秒が変わったときだけ描き直す)
+setInterval(()=>{if(M&&live&&!$('#mn').classList.contains('hide')){const m=Math.floor(nowSvc().T);if(m!==liveT1){liveT1=m;T=(m>=M.lo&&m<=M.hi)?m:M.lo;draw()}}if(M&&dgLive&&!$('#dg').classList.contains('hide'))dgTickNow()},1000); // 在線位置は1秒ごとに更新する(秒が変わったときだけ描き直す)
 
 // ---- 運用一覧・運用の一覧・編成の投稿 ----
 const VIEWS=['#mctl','#mn','#shwrap','#rs','#tv','#sv','#pv','#dg','#fv','#adm','#ov','#bnav','#sheet','#dbar','#pop','#svc'];
@@ -1281,7 +1287,7 @@ $('#ttmode').onclick=e=>{const b=e.target.closest('[data-tt]');if(b)showTt(b.dat
 // ---- ダイヤグラム(時刻×駅・番線の折れ線図)。OuDia のダイヤグラムと同じ見た目 ----
 // 横=時刻、縦=駅の番線。列車は種別の色の折れ線で、停車は番線の行での水平線、通過は前後の時刻で内挿する
 const DG_PX_MIN=2, DG_ROW_H=18; // 基準の縮尺: 1分=2px、駅間=18px(最短走行時間に比例して区間ごとに変わる)
-let dgKx=1, dgKy=1, dgSig='', dgOpened=false, dgNum=true;
+let dgKx=1, dgKy=1, dgSig='', dgOpened=false, dgNum=true, dgLive=true; // dgLive: ダイヤグラムの現在時刻の線をリアルタイムで動かすか(在線位置のリアルタイムと同じ扱い)
 const dgPxMin=()=>DG_PX_MIN*dgKx, dgRowH=()=>DG_ROW_H*dgKy; // 横(時間)と縦(駅間)の縮尺は別々に変えられる
 function dgX(t){return (t-M.lo)/60*dgPxMin()}
 function dgGaps(){ // 区間 i (駅 i と i+1 の間) の幅(px、dgKy=1 のとき)。区間ごとの最短走行時間に比例(10px/分)、12〜40pxに収める
@@ -1380,7 +1386,7 @@ function renderDg(){
   const sig=M.name+'|'+M.cur+'|'+dgKx+'|'+dgKy+'|'+[...hideTT].sort().join(',')+'|'+cur.length;
   const now=selDate===svcDate()?nowSvc().T:null,nowOn=now!=null&&now>=M.lo&&now<=M.hi;
   if(sig===dgSig){ // 変わっていなければ描き直さない(拡大・スクロールを保つ)。現在時刻の線だけ動かす
-    const nl=document.querySelector('#dgnow');
+    const nl=document.getElementById('dgNowLine');
     if(nowOn&&nl){const x=dgX(now);nl.setAttribute('x1',x);nl.setAttribute('x2',x);return}
     if(!nowOn&&!nl)return;
     // 現在時刻の線の有無が変わったときだけ描き直す
@@ -1392,7 +1398,7 @@ function renderDg(){
   for(let m=Math.ceil(M.lo/600)*600;m<=M.hi;m+=600){const hr=m%3600===0;
     g+=`<line x1="${dgX(m)}" y1="0" x2="${dgX(m)}" y2="${H}" stroke="var(--line)" stroke-width="${hr?1.5:0.6}" opacity="${hr?1:0.55}"/>`}
   rows.forEach((r,i)=>{const y=dgY(i);g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--line)" stroke-width="0.8" opacity="0.6"/>`}); // 駅の行の罫線(駅の線の位置に引く)
-  if(nowOn)g+=`<line id="dgnow" x1="${dgX(now)}" y1="0" x2="${dgX(now)}" y2="${H}" stroke="#d32f2f" stroke-width="1.5"/>`;
+  if(nowOn)g+=`<line id="dgNowLine" x1="${dgX(now)}" y1="0" x2="${dgX(now)}" y2="${H}" stroke="#d32f2f" stroke-width="1.5"/>`;
   let trs='';
   const ptsById=new Map();
   for(const tr of cur){
@@ -1473,6 +1479,11 @@ $('#dgminusv').onclick=()=>dgSetZoom(dgKx,dgKy/1.4);
 $('#dgreset').onclick=()=>{dgKx=1;dgKy=1;renderDg();const sc=$('#dgscroll');sc.scrollLeft=0;sc.scrollTop=0;dgSyncHeads()};
 $('#dgnow').onclick=dgGoNow;
 $('#dgnum').onclick=e=>{dgNum=!dgNum;$('#dgwrap').classList.toggle('nonum',!dgNum);e.currentTarget.classList.toggle('on',dgNum);e.currentTarget.setAttribute('aria-checked',String(dgNum))};
+function dgTickNow(){ // リアルタイムモード：現在時刻の線だけ動かす(ダイヤグラム全体は描き直さない。renderDg の軽い経路を使う)
+  if(!dgLive)return;
+  renderDg()}
+function syncDgRt(){const b=$('#dgrt');if(!b)return;b.classList.toggle('on',dgLive);b.setAttribute('aria-checked',String(dgLive))}
+$('#dgrt').onclick=()=>{dgLive=!dgLive;syncDgRt();if(dgLive){dgTickNow();const now=selDate===svcDate()?nowSvc().T:null;if(now!=null&&now>=M.lo&&now<=M.hi)dgGoNow()}}; // ONにしたら線を今に合わせて「今」のあたりにスクロールする
 function dgToggleFull(){ // ダイヤグラムを全画面で表示する(もう一度押すと戻る)
   const el=$('#dg');if(!el)return;
   if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen()}
@@ -2652,7 +2663,7 @@ function admFix(d){ // 画面で扱いやすい形にそろえる。運用の設
     b.formationGroups.push(...arr(dv.formationGroups).map(grp));
     b.order.push(...(Array.isArray(dv.order)?dv.order:[]).map(String))}
   return o}
-function admInit(){adm={tab:'fm',fm:null,msg:'',dirty:false,scope:M.dias[M.cur].name,draft:admFix(M.cfgRaw||{})}}
+function admInit(){adm={tab:'fm',fm:null,msg:'',dirty:false,scope:'common',draft:admFix(M.cfgRaw||{})}} // 初期スコープは共通(全ダイヤ)。ダイヤ名だと共通のグループが見えず「読み込まれていない」ように見えるため
 // 運用の設定の対象スコープ。'common'=全ダイヤ共通、それ以外はダイヤ名
 function scopeData(draft,scope){ // そのスコープの運用設定 {operations, groups, formationGroups, order}(参照を返す)
   if(!scope||scope==='common')return draft;
@@ -2660,7 +2671,7 @@ function scopeData(draft,scope){ // そのスコープの運用設定 {operation
   return draft.dias[scope]}
 const scopeName=()=>!adm.scope||adm.scope==='common'?'全ダイヤ共通':adm.scope+'ダイヤ';
 
-function admOpen(tab){if(!isAdmin||!M)return;if(!adm)admInit();if(adm.scope!=='common'&&!M.dias.some(d=>d.name===adm.scope))adm.scope=M.dias[M.cur].name;if(tab)adm.tab=tab;showView('adm')}
+function admOpen(tab){if(!isAdmin||!M)return;if(!adm)admInit();if(adm.scope!=='common'&&!M.dias.some(d=>d.name===adm.scope))adm.scope='common';if(tab)adm.tab=tab;showView('adm')}
 function stNames(){const seen=new Set(),cnt=new Map(),out=[];M.st.forEach((s,i)=>{const u=M.cn(i);if(seen.has(u))return;seen.add(u);const k=(cnt.get(s.name)||0)+1;cnt.set(s.name,k);out.push(k>1?s.name+'#'+k:s.name)});return out}
 function stName(i){ // 駅番号から、その駅の表示名。stNames() は重複を除いた一覧なので、駅番号で引くと1駅ずれる(中洲川端の重複が原因)。同じ名前の駅が別々にあれば「名前#2」のように区別する
   const name=M.st[i].name;let k=0;const seen=new Set();
@@ -3158,7 +3169,7 @@ $('#sheet').addEventListener('click',e=>{if(sh&&sh.type==='st')ttHourAct(e,rende
 const SVC={normal:{t:'平常運転',c:'#1f9d55',fg:'#ffffff'},delay:{t:'ダイヤ乱れ',c:'#e8a317',fg:'#1a1a1a'},suspended:{t:'運転見合わせ',c:'#d64545',fg:'#ffffff'}};
 const NOTICE_FRESH=12*3600e3; // 12時間たった運行情報は、「投稿なし」として扱う
 let notices=[],infDraft={s:'normal',note:''};
-const agoText=t=>{const m=Math.floor((Date.now()-new Date(t))/60000);return m<1?'たった今':m<60?m+'分前':m<1440?Math.floor(m/60)+'時間前':new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'})};
+const postTime=t=>{const d=new Date(t),o={timeZone:'Asia/Tokyo'};return d.toLocaleDateString('ja-JP',o)===new Date().toLocaleDateString('ja-JP',o)?d.toLocaleString('ja-JP',{...o,hour:'2-digit',minute:'2-digit'}):d.toLocaleString('ja-JP',{...o,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}; // 運行情報の投稿時刻を絶対表示(当日は「時:分」、それ以外は「月/日 時:分」)
 const setHH=()=>{const h=$('#hd');if(h&&h.offsetHeight)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};
 addEventListener('resize',setHH);
 async function loadNotices(){
@@ -3167,10 +3178,10 @@ async function loadNotices(){
   notices=error?[]:data;await refreshNames(notices.map(n=>n.user_id));renderSvc();
   if(sh&&sh.type==='inf'&&!(document.activeElement&&document.activeElement.id==='inote'))renderInf()}
 function renderSvc(){const e=$('#svc');if(!e)return;const n=notices[0],k=n&&Date.now()-new Date(n.created_at)<NOTICE_FRESH?SVC[n.status]:null;
-  e.innerHTML=`<button id="svcb" class="svb" style="background:${k?k.c:'var(--band)'};color:${k?k.fg:'var(--ink)'}" aria-label="運行情報を開く"><b>運行情報</b><span class="svt">${k?esc(k.t):'投稿なし'}</span><span class="svn">${k?esc(n.note):'タップして投稿できます'}</span><span class="sva">${k?esc(agoText(n.created_at)):''}</span></button>`}
+  e.innerHTML=`<button id="svcb" class="svb" style="background:${k?k.c:'var(--band)'};color:${k?k.fg:'var(--ink)'}" aria-label="運行情報を開く"><b>運行情報</b><span class="svt">${k?esc(k.t):'投稿なし'}</span><span class="svn">${k?esc(n.note):'タップして投稿できます'}</span><span class="sva">${k?esc(postTime(n.created_at)):''}</span></button>`}
 function renderInf(){
   $('#sh').innerHTML=`<div><b style="font-size:17px">運行情報</b><div class="mute">${esc(lineFile.replace(/\.oud2?$/i,''))}</div></div><button id="cls" aria-label="閉じる">×</button>`;
-  const rows=notices.map(n=>{const k=SVC[n.status]||SVC.normal;return `<div class="po"><span class="sbd" style="background:${k.c};color:${k.fg}">${esc(k.t)}</span><span style="flex:1;min-width:0">${esc(n.note)}<div class="io">${esc(agoText(n.created_at))}  投稿: ${esc(nameOf(n.user_id))}</div></span>${n.user_id===me||isAdmin?`<button data-idel="${esc(n.id)}">取消</button>`:''}</div>`}).join('');
+  const rows=notices.map(n=>{const k=SVC[n.status]||SVC.normal;return `<div class="po"><span class="sbd" style="background:${k.c};color:${k.fg}">${esc(k.t)}</span><span style="flex:1;min-width:0">${esc(n.note)}<div class="io">${esc(postTime(n.created_at))}  投稿: ${esc(nameOf(n.user_id))}</div></span>${n.user_id===me||isAdmin?`<button data-idel="${esc(n.id)}">取消</button>`:''}</div>`}).join('');
   $('#sb').innerHTML=`<div class="svo" role="radiogroup" aria-label="運行情報の種類">${Object.entries(SVC).map(([k,v])=>`<label class="svr${infDraft.s===k?' on':''}"><input type="radio" name="infs" value="${k}"${infDraft.s===k?' checked':''}><span class="sbd" style="background:${v.c};color:${v.fg}">${v.t}</span></label>`).join('')}</div>
   <label class="fl" style="margin-top:8px">備考(任意)<input id="inote" type="text" maxlength="200" value="${esc(infDraft.note)}" placeholder="例 ○○駅で信号のトラブルのため、遅れが出ています" autocomplete="off"></label>
   <div class="row" style="margin:8px 0"><button id="ipost" class="pri">運行情報を投稿</button></div><div id="imsg" class="cwarn" role="status"></div>
@@ -22078,6 +22089,19 @@ function shOrderTrainExt(){
     trainExtOrdered = true;
   }catch(e){}
 }
+// Round 20: building transparency slider (see the round-20
+// note above the round-14 block). bldgTransp is the slider
+// value in transparency %; bldgOpacity() is the fill-extrusion
+// opacity it maps to while x-ray is on in 3D. Default 70% =
+// opacity 0.30, the old fixed value, so the default look is
+// unchanged. The value persists in localStorage (shBldgTr).
+var bldgTransp = 70;
+try{ var _bt = parseInt(localStorage.getItem('shBldgTr'), 10); if(!isNaN(_bt)) bldgTransp = Math.min(95, Math.max(10, _bt)); }catch(e){}
+function bldgOpacity(){ return Math.min(0.95, Math.max(0.05, (100 - bldgTransp)/100)); }
+function syncBldgTranspDisabled(){
+  var btr = (typeof $sh==='function') ? $sh('bldgTranspRange') : null;
+  if(btr) btr.disabled = !xrayOn;
+}
 var xrayOn = true;
 var lastXrayKey = '';
 function syncXray(){
@@ -22098,7 +22122,10 @@ function syncXray(){
     // The round-14 car-before-building order is what makes the
     // transparency work: a 0.30 building in front blends over the
     // car, a building behind still fails the depth test.
-    if(layersReady && map.getLayer('bldg-3d')) map.setPaintProperty('bldg-3d','fill-extrusion-opacity', on ? 0.30 : 0.92);
+    // Round 20: the x-ray-on opacity comes from the building
+    // transparency slider (bldgOpacity), default 0.30 = the old
+    // fixed value; x-ray off stays 0.92.
+    if(layersReady && map.getLayer('bldg-3d')) map.setPaintProperty('bldg-3d','fill-extrusion-opacity', on ? bldgOpacity() : 0.92);
     if(map.getLayer('train-cars-xray')) map.setLayoutProperty('train-cars-xray','visibility', on ? 'visible' : 'none');
   }catch(e){}
 }
@@ -23187,7 +23214,25 @@ document.addEventListener('DOMContentLoaded', function(){
   var ct = $sh('chkTrains');
   if(ct) ct.addEventListener('change', function(){ trainsVisible = ct.checked; updateTrains(); });
   var cx = $sh('chkXray');
-  if(cx) cx.addEventListener('change', function(){ xrayOn = cx.checked; lastXrayKey = ''; syncXray(); });
+  if(cx) cx.addEventListener('change', function(){ xrayOn = cx.checked; lastXrayKey = ''; syncXray(); syncBldgTranspDisabled(); });
+  // Round 20: building transparency slider — the transparency used
+  // while x-ray is on in 3D (default 70% = opacity 0.30). Applies
+  // at once via syncXray (the cache key is reset, like the x-ray
+  // switch does) and persists in localStorage (shBldgTr).
+  var btr = $sh('bldgTranspRange');
+  if(btr){
+    btr.value = String(bldgTransp);
+    var btv = $sh('bldgTranspVal'); if(btv) btv.textContent = bldgTransp + '%';
+    syncBldgTranspDisabled();
+    btr.addEventListener('input', function(){
+      bldgTransp = parseInt(btr.value, 10);
+      if(isNaN(bldgTransp)) bldgTransp = 70;
+      try{ localStorage.setItem('shBldgTr', String(bldgTransp)); }catch(e){}
+      if(btv) btv.textContent = bldgTransp + '%';
+      lastXrayKey = '';
+      syncXray();
+    });
+  }
   document.querySelectorAll('#labelSeg [data-label]').forEach(function(b){
     b.addEventListener('click', function(){ shSetLabelMode(b.getAttribute('data-label')); });
   });
