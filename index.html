@@ -1043,7 +1043,10 @@ function where(tr,t){
       let pt1=p.t1;{const b=p.route[p.ls];if(b.s<=19){const scp=secFit(p);if(scp){const sc=scp.times.get(pk(b.s));if(sc&&sc.a!=null)pt1=sc.a}}}
       if(t>pt1){const x=tr.route[tr.si[0]];return{p:pp(x.s),at:x.s,tk:x.tk,k:0,sp:pp(x.s),stk:x.tk,ss:x.s,ta:pt1,wait:true}}}
     return null}
-  if(t>t1)return null;const R=tr.route,si=tr.si;
+  if(t>t1)return null;
+  const nxw=tr.nx; // 折り返しの次の列車がすでに出ていて表示されている間は、前の列車は出さない(到着と出発が同じ時刻のときに両方出て増殖して見えるのを防ぐ)
+  if(nxw&&nxw.pv===tr&&!(tr.A.depot&&tr.A.depot.code)&&t>=nxw.t0&&where(nxw,t))return null;
+  const R=tr.route,si=tr.si;
   for(let k=0;k<si.length;k++){const x=R[si[k]],e=eff(x),tt=x.s<=19?t:tMin;
     if(tt>=e.a&&tt<=e.d){if(!x.ps)return{p:pp(x.s),at:x.s,tk:x.tk,k,sp:pp(x.s),stk:x.tk,ss:x.s,ta:e.a};
       const nx=R[si[k+1]];return{p:pp(x.s),from:x.s,next:nx?nx.s:x.s,k,q:1,sp:null}}
@@ -1054,6 +1057,10 @@ function where(tr,t){
       else{const ed=Math.floor(e.d/60)*60; // 筑肥側は分単位。発時刻も分の単位に丸めて、地下鉄を出た直後のすき間をなくす
         if(f.a>ed&&tMin>=ed&&tMin<f.a){const q=Math.min(2,Math.floor(3*(tMin-ed)/(f.a-ed)));
           return{p:along(poly(R.slice(si[k],si[k+1]+1)),q/3),from:x.s,next:y.s,k,q,sp:q===0&&!x.ps?pp(x.s):null,stk:q===0?x.tk:y.tk,ss:q===0?x.s:y.s,ta:q===0?e.a:f.a}}}}}
+  // 終着の到着秒。秒換算の到着がファイルの着時刻より後だと、停車判定
+  // (着<=t<=発)が成り立たず、着いた瞬間の1秒だけ列車が消えていた。
+  // 終着に着いた姿で出す(次の列車の待機表示はこの次の秒から始まる)
+  if(t===t1){const b=R[tr.ls];if(!b.ps)return{p:pp(b.s),at:b.s,tk:b.tk,k:si.length-1,sp:pp(b.s),stk:b.tk,ss:b.s,ta:t1}}
   return null;
 }
 
@@ -1342,10 +1349,17 @@ function renderOp(){
     return `<tr data-t="${t.id}" style="cursor:pointer"${t.id===opHi?' class="now"':''}><td><span class="ab" style="background:${c};color:${ink(c)}">${esc(ty.ab)}</span></td><td><b>${esc(t.name||'回送')}</b></td><td>${esc(S(a.s))} <b>${fmt(a.d)}</b> → ${esc(S(b.s))} <b>${fmt(b.a)}</b></td><td class="mute">${esc(t.bikou)}</td></tr>`}).join('')}</table>`:''}</div>`;
 }
 function scrollOpHi(){const r=opHi!=null&&document.querySelector('#ov tr.now');if(r&&r.scrollIntoView)r.scrollIntoView({block:'center'})} // 光っている列車の行までスクロールする
+let mapScroll={x:0,y:0}; // 在線位置のスクロール位置(タブを切り替えて戻っても覚えている。縦は画面全体、横は路線図の入れ物)
+const mapWrap=()=>document.querySelector('#mn .wrap');
+function saveMapScroll(){const mn=$('#mn');if(view!=='map'||!mn||mn.classList.contains('hide'))return;const w=mapWrap();mapScroll={x:w?w.scrollLeft:0,y:window.scrollY||document.documentElement.scrollTop||0}}
+function restoreMapScroll(){const mn=$('#mn');if(!mn||mn.classList.contains('hide'))return;const w=mapWrap();if(w)w.scrollLeft=mapScroll.x;scrollTo(0,mapScroll.y)}
+addEventListener('scroll',()=>{if(view==='map')saveMapScroll()},{passive:true}); // スクロールするたびに覚える(走行ビュー表示中は模式図が隠れているので上書きしない)
+{const w=mapWrap();if(w)w.addEventListener('scroll',()=>{if(view==='map')saveMapScroll()},{passive:true})}
 let rosterScroll=0; // 運用表に戻るときのスクロール位置（別の画面から戻ったときに復元する）
 function showView(v,i){
   if(view==='roster')rosterScroll=window.scrollY||document.documentElement.scrollTop||0;
   if(v==='tt'&&(i==='st'||i==='pt'))ttMode=i; // 時刻表は、駅時刻表/通過時刻表のどちらで開くかを指定できる
+  if(view==='map')saveMapScroll(); // 在線位置を離れる前にスクロール位置を覚える
   closeTrPop(); // 画面を切り替えたら列車ポップアップは閉じる
   for(const el of VIEWS)show(el,false);show('#gm',false);sh=null;selIds=new Set();show('#bnav',true);view=v;if(v!=='map'&&typeof shActive!=='undefined'){shActive=false;var _st=document.getElementById('shtop');if(_st)_st.style.display='none';}
   applyDate();placeDbar(v);show('#svc',v!=='adm');renderSvc();setHH();
@@ -1357,6 +1371,7 @@ function showView(v,i){
   else if(v==='adm'){show('#adm',true);renderAdm();scrollTo(0,0)}
   else{show('#rs',true);renderRoster();scrollTo(0,rosterScroll)}
   $('#nr').classList.toggle('on',v==='roster'||v==='op');$('#nm').classList.toggle('on',v==='map');$('#nt').classList.toggle('on',v==='tt');$('#nd').classList.toggle('on',v==='dg');$('#nf').classList.toggle('on',v==='fv');
+  if(v==='map')restoreMapScroll(); // 在線位置に戻ったらスクロール位置を復元する(走行ビューのときは模式図が隠れているので何もしない)
   saveLast();
 }
 let ttMode='st'; // 時刻表の表示(駅時刻表/通過時刻表)。下のナビでは駅時刻表から開く
@@ -23377,6 +23392,7 @@ function showMap(mode){
   mapMode = mode;
   try{ localStorage.setItem('fkMapMode', mode); }catch(e){}
   if(mode==='shadow'){
+    try{ if(typeof saveMapScroll==='function') saveMapScroll(); }catch(e){} // remember the schematic scroll position before hiding it
     show('#mn', false);
     show('#shwrap', true);
     show('#shplay', true);
@@ -23394,6 +23410,7 @@ function showMap(mode){
     show('#mn', true);
     try{ shFitBottom(); }catch(e){} // round 16: pin the bar with the real nav height when returning to the schematic live view
     goLive();
+    try{ if(typeof restoreMapScroll==='function') restoreMapScroll(); }catch(e){} // back to where the schematic was scrolled to
   }
   try{ if(typeof saveLast==='function') saveLast(); }catch(e){}
 }
