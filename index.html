@@ -37,8 +37,12 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
 .chip{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .chip.off{opacity:.4}
-#drop{max-width:760px;margin:0 auto;padding:22px 14px}
+#drop{max-width:760px;margin:0 auto;padding:22px 14px;text-align:center}
 #drop h2{margin:0 0 14px;font-size:18px}
+.spin{width:36px;height:36px;margin:36px auto;border-radius:50%;border:4px solid var(--band);border-top-color:var(--acc);animation:spin .8s linear infinite}
+.spin.sm{width:26px;height:26px;border-width:3px;margin:20px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 main{padding:0 0 160px}
 #mn .wrap{max-width:none;overflow-x:auto}
 input[type=time]{font-size:20px;font-weight:700;width:7.8em;font-variant-numeric:tabular-nums;cursor:text}
@@ -716,7 +720,7 @@ body.sh-open #svc{z-index:6}
 <nav id="menu" class="hide" aria-label="メニュー"></nav>
 <div id="auth" class="wrap" style="padding:84px 20px;text-align:center"><h1 style="font-size:28px;color:var(--hd);margin:0">フクチカナビ</h1><p class="mute" style="margin:12px 0 26px">XまたはGoogleのアカウントでログインすると、運用や列車の位置を見られます</p><button id="xlogin" type="button" class="xb" style="margin:0 auto;min-width:250px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>Xでログイン</button><button id="glogin" type="button" class="gb2" style="margin:10px auto 0;min-width:250px"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Googleでログイン</button><div id="aerr" class="mute" role="alert" style="margin-top:14px"></div></div>
 <div id="dbar" class="hide"><button id="dprev" aria-label="前の日">‹</button><input id="dsel" type="date" aria-label="日付"><button id="dnext" aria-label="次の日">›</button><button id="dtoday">今日</button><button id="pmap" class="ib hide" aria-label="地図から選ぶ" title="地図から選ぶ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button><select id="ddia" class="hide" aria-label="ダイヤ"></select><span id="dinfo" title="タップでカレンダー"></span></div>
-<div id="drop" class="hide"><h2 id="dtitle">読み込み中…</h2><div id="lmsg" class="mute" style="margin-top:12px"></div></div>
+<div id="drop" class="hide"><div id="dspin" class="spin hide" role="status" aria-label="読み込み中"></div><h2 id="dtitle"></h2><div id="lmsg" class="mute" style="margin-top:12px"></div></div>
 <section id="rs" class="hide"><div class="bar"><span id="rmsg" class="mute">運用のカードをタップで運用の流れ、列車をタップで時刻</span></div><div class="bar" style="padding-top:0"><input id="rq" type="search" placeholder="列車番号・運用・編成で検索" aria-label="運用を検索" style="flex:1;min-width:0"></div><div id="rt"></div></section>
 <section id="tv" class="hide"><div class="bar" style="padding-bottom:0"><div class="seg" id="ttmode" style="width:230px"><button data-tt="st" class="on">駅時刻表</button><button data-tt="pt">通過時刻表</button></div></div>
 <section id="sv" class="hide"><div class="bar"><button id="sprev" aria-label="前の駅" style="font-size:20px;min-width:44px">‹</button><select id="sstn" aria-label="駅" style="flex:1;min-width:0"></select><button id="snext" aria-label="次の駅" style="font-size:20px;min-width:44px">›</button></div>
@@ -1072,7 +1076,7 @@ function icon(g){ // 在線位置の列車: 矢印と編成の顔画像+列番/�
   o+=`<image href="${img}" x="-11" y="-15" width="22" height="30" preserveAspectRatio="xMidYMid meet"${fo?'':' opacity=".6"'}/>`;
   o+=`<path d="${up?'M0 -23L6 -16H-6Z':'M0 23L6 16H-6Z'}" fill="${cc}"/>`;
   const lb=showDest?[...M.st[tr.route[tr.ls].s].name].slice(0,5).join(''):(tr.name||'回送'); // 行先は終着駅名(先頭5文字まで)、列番は番号なしなら回送
-  const em=[...lb].reduce((a,c)=>a+(c.charCodeAt(0)>255?1:.58),0),fs=Math.min(10.5,Math.floor(320/em)/10),y=up?26:-19,t=esc(lb);
+  const em=[...lb].reduce((a,c)=>a+(c.charCodeAt(0)>255?1:.58),0),fs=Math.min(8,Math.floor(320/em)/10),y=up?26:-19,t=esc(lb); // 列番/行先とも8pxに統一(4文字行先のサイズ)。5文字以上の行先が将来出ても文字幅32pxを超えないよう上限だけ残す
   o+=`<text y="${y}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--bg)" stroke="var(--bg)" stroke-width="3.5" stroke-linejoin="round">${t}</text><text y="${y}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${t}</text>`; // 列番/行先は矢印と反対側(列車の後ろ側)。文字幅32px以内に収めて隣のアイコンと重ならないようにし、ふち取りの文字と本体を重ねる
   if(n>1){const px=up?-11:11,py=up?-20:24,pa=up?' text-anchor="end"':'';o+=`<text x="${px}" y="${py}"${pa} font-size="10.5" font-weight="700" fill="var(--bg)" stroke="var(--bg)" stroke-width="3.5" stroke-linejoin="round">+${n-1}</text><text x="${px}" y="${py}"${pa} font-size="10.5" font-weight="700" fill="var(--ink)">+${n-1}</text>`} // 重なり表示は外側(駅名と反対側)・矢印側に出す(列番/行先の文字と重ならないため。下りは顔の下、上りは顔の上)
   return `<g data-ids="${g.trs.map(t=>t.id)}" transform="translate(${g.x} ${g.y})" style="cursor:pointer">${o}</g>`;
@@ -1788,7 +1792,7 @@ $('#fadm').onclick=()=>admOpen('fm');
 $('#fv').addEventListener('click',e=>{const g=e.target.closest('[data-fg]');if(g){const k=g.dataset.fg;fvCol.has(k)?fvCol.delete(k):fvCol.add(k);renderFv();return}const h=e.target.closest('[data-fh]');if(h)openSheet({type:'fmh',n:h.dataset.fh})});
 async function renderFmh(){ // 編成の運用の履歴(最近の投稿)
   const n=sh.n,f=fmReg(n);
-  $('#sh').innerHTML=`<div><b style="font-size:17px">${esc(n)} の運用の履歴</b><div class="mute">最近60件の投稿</div></div><button id="cls" aria-label="閉じる">×</button>`;$('#sb').innerHTML='<div class="mute">読み込み中…</div>';
+  $('#sh').innerHTML=`<div><b style="font-size:17px">${esc(n)} の運用の履歴</b><div class="mute">最近60件の投稿</div></div><button id="cls" aria-label="閉じる">×</button>`;$('#sb').innerHTML='<div class="spin sm" role="status" aria-label="読み込み中"></div>';
   const {data,error}=await sb.from('formation_posts').select('service_date,unit,remark,replaced,created_at,user_id').eq('file',lineFile).eq('formation',f?f.number:n).order('service_date',{ascending:false}).order('created_at',{ascending:false}).limit(60);
   if(!error)await refreshNames(data.map(p=>p.user_id));
   if(!sh||sh.type!=='fmh'||sh.n!==n)return;
@@ -3306,25 +3310,26 @@ async function api(q){
   if(!r.ok){let d='';try{d=(await r.json()).error||''}catch(e){}throw new Error('HTTP '+r.status+(d?' '+d:''))}
   return r;
 }
+function dropSpin(on){const sp=$('#dspin');if(sp)sp.classList.toggle('hide',!on);if(on)$('#dtitle').textContent=''} // 読み込み中は文字ではなくスピナー(読み上げ用にrole=status/aria-labelを付けている)
 async function openRoute(){ // 路線は1本だけなので、選択画面は出さずに自動で開く(前回の路線があればそれ、なければ先頭)
   for(const el of VIEWS)show(el,false);show('#drop',true);
-  const msg=$('#lmsg');$('#dtitle').textContent='読み込み中…';msg.textContent='';
+  const msg=$('#lmsg');dropSpin(true);msg.textContent='';
   try{const files=(await(await api('action=list')).json()).files||[];
-    if(!files.length){$('#dtitle').textContent='路線がまだ登録されていません';return}
+    if(!files.length){dropSpin(false);$('#dtitle').textContent='路線がまだ登録されていません';return}
     const st=readLast(),n=st&&files.includes(st.file)?st.file:files[0];
     if(st&&st.file===n)restorePending=st; // 前回の画面・日付の復元は、同じ路線を開くときだけ
     openLine(n);
-  }catch(e){if(e.message!=='auth'){$('#dtitle').textContent='読み込めませんでした';msg.textContent='一覧を取得できませんでした('+e.message+')'}}
+  }catch(e){dropSpin(false);if(e.message!=='auth'){$('#dtitle').textContent='読み込めませんでした';msg.textContent='一覧を取得できませんでした('+e.message+')'}}
 }
 async function openLine(n){
-  $('#dtitle').textContent='読み込み中…';$('#lmsg').textContent='';
+  dropSpin(true);$('#lmsg').textContent='';
   try{const b=await(await api('action=file&name='+encodeURIComponent(n))).blob();
     pendingCfg={text:null,err:'',src:''}; // 路線の詳細設定: 管理者画面の保存内容があればそれを、なければ設定ファイル(あれば)
     const [ls]=await Promise.all([sb.from('line_settings').select('config').eq('file',n).maybeSingle(),loadFormations(n)]);
     if(ls&&ls.data&&ls.data.config){pendingCfg.text=JSON.stringify(ls.data.config);pendingCfg.src='db'}
     else{pendingCfg.src='file';try{pendingCfg.text=await(await api('action=config&name='+encodeURIComponent(n))).text()}catch(e){if(e.message==='auth')throw e;pendingCfg.err=e.message}}
     $('#lmsg').textContent='';lineFile=n;lastFile=new File([b],n);loadFile(lastFile)}
-  catch(e){restorePending=null;if(e.message!=='auth'){$('#dtitle').textContent='読み込めませんでした';$('#lmsg').textContent='時刻表を取得できませんでした('+e.message+')'}}
+  catch(e){restorePending=null;dropSpin(false);if(e.message!=='auth'){$('#dtitle').textContent='読み込めませんでした';$('#lmsg').textContent='時刻表を取得できませんでした('+e.message+')'}}
 }
 sb.auth.onAuthStateChange((_e,s)=>gate(s));
 </script>
