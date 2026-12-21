@@ -235,6 +235,21 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:700;font-size:14px}
 .cal button .mk{font-style:normal;font-size:9px;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:0 4px}
 .cal button.sel{border-color:var(--acc);background:var(--band)}
 .cal button.today b{color:var(--acc)}
+.cal button.spec{border-color:var(--acc);background:var(--band)}
+.cal button.spec small{font-weight:700}
+.cal button.editing{outline:2px solid var(--acc);outline-offset:-2px}
+.caled{margin-top:10px;padding:10px;border:1px solid var(--acc);border-radius:10px;background:var(--band)}
+.caled select{min-height:44px}
+.speclist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.speclist button{justify-content:flex-start;text-align:left;min-height:40px;font-size:13px}
+.fvf{padding:0 14px 6px}
+.fvchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fvchip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-size:13px;white-space:nowrap}
+.fvchip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.fvchip small{color:var(--mute);font-size:11px}
+.fvchip.on{background:var(--acc);color:var(--accf);border-color:var(--acc);font-weight:700}
+.fvchip.on small{color:var(--accf)}
+.fvcnt{font-size:12px;color:var(--mute);margin-top:6px}
 /* クールな見た目と押しやすさ(在線位置の並びや大きさは変えない) */
 .pri{font-weight:700;letter-spacing:.03em;box-shadow:0 2px 10px rgba(20,60,120,.22)}
 .pri.on{box-shadow:0 0 0 2px var(--accf),0 2px 10px rgba(20,60,120,.3)}
@@ -742,7 +757,7 @@ body.sh-open #svc{z-index:6}
 <div id="pbody" style="padding:0 14px 100px"></div></section></section>
 <section id="dg" class="hide"><div class="bar" style="padding-bottom:0"><div class="seg pill" role="group" aria-label="横の倍率"><span class="seg-lab">横</span><button id="dgminus" type="button" aria-label="横を縮小">－</button><button id="dgplus" type="button" aria-label="横を拡大">＋</button></div><div class="seg pill" role="group" aria-label="縦の倍率"><span class="seg-lab">縦</span><button id="dgminusv" type="button" aria-label="縦を縮小">－</button><button id="dgplusv" type="button" aria-label="縦を拡大">＋</button></div><button id="dgreset">100%</button><button id="dgnow">今</button><span class="dg-sw"><span>リアルタイム</span><button id="dgrt" type="button" class="tsw on" role="switch" aria-checked="true" aria-label="リアルタイム"><i></i></button></span><span class="dg-sw"><span>列車番号</span><button id="dgnum" type="button" class="tsw on" role="switch" aria-checked="true" aria-label="列車番号"><i></i></button></span><span class="dg-sw"><span>全画面</span><button id="dgfull" type="button" class="tsw" role="switch" aria-checked="false" aria-label="全画面"><i></i></button></span><span id="dgmeta" class="mute" style="margin-left:auto"></span></div>
 <div id="dgwrap"><div id="dgtop"><div id="dgcorner"></div><div id="dgthead"><div id="dgtheadIn"></div></div></div><div id="dgmid"><div id="dgside"><div id="dgsideIn"></div></div><div id="dgscroll"><div id="dgzoom"><svg id="dgsvg" role="img" aria-label="ダイヤグラム"></svg></div></div></div></div></section>
-<section id="fv" class="hide"><div class="bar"><input id="fq" type="search" placeholder="編成番号・形式・所属・車号で検索" aria-label="編成を検索" style="flex:1;min-width:0"><button id="fadm" class="hide">編成を管理</button></div><div id="fl" style="padding:0 14px 100px"></div></section>
+<section id="fv" class="hide"><div class="bar" style="padding-bottom:4px"><input id="fq" type="search" placeholder="編成番号・形式・所属で検索" aria-label="編成を検索" style="flex:1;min-width:0"><button id="fadm" class="hide">編成を管理</button></div><div class="bar" style="padding-top:0;padding-bottom:4px"><input id="fcq" type="search" placeholder="車号で検索（例 1501・一部でも可）" aria-label="車号で検索" style="flex:1;min-width:0"></div><div id="fvf" class="fvf"></div><div id="fl" style="padding:0 14px 100px"></div></section>
 <div id="gm" class="hide"><div class="bar" style="padding-bottom:0"><button id="gmback">‹ 通過時刻表に戻る</button><b style="font-size:16px">地図から地点を選ぶ</b></div>
 <div id="gmap" style="height:62vh;min-height:340px;margin:8px 14px 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden"></div>
 <div class="bar" style="padding-top:6px"><span id="gmmsg" class="mute">路線の上をタップすると、ピンを置きます</span><button id="gmretry" class="hide">再試行する</button></div>
@@ -1137,7 +1152,7 @@ function renderSheet(){
     <h3>1. このアプリについて</h3><p>フクチカナビは、福岡市地下鉄空港線・箱崎線とJR筑肥線の時刻表をもとに、運用一覧・在線位置・駅時刻表・通過時刻表・編成表を見られるアプリです。個人が時刻表データをもとに作ったもので、福岡市交通局やJR九州の公式アプリではありません。</p>
     <h3>2. アカウント連携</h3><p>XまたはGoogleのアカウントでログインして使います。ログインにはSupabaseの認証を使い、パスワードはこのアプリでは扱いません。ログインすると、編成の投稿やアカウント名の変更ができます。アカウント名は、編成を投稿したときに投稿者としてほかの利用者にも表示されます。本名やメールアドレスなど、個人が特定できる情報は入れないでください。空にして保存すると、初期の名前に戻ります。ログアウトは、いつでもメニューからできます。</p>
     <h3>3. 個人情報について</h3><p>ログインに使うアカウントの情報（メールアドレスなど）や、編成の投稿の内容は、このアプリの運営のために使い、第三者に提供することはありません。ただし、法令に基づく開示請求を受けた場合など、法律で認められる場合は、この限りではありません。</p>
-    <h3>4. 使い方</h3><p>運用一覧ではその日の運用と列車を見られ、列車のマスをタップすると時刻、運用の行をタップするとその運用の列車一覧が見られます。在線位置では、時刻表から計算した列車の位置を路線図に表示します。列車をタップすると種別・列車番号・行先・編成・運用が表示され、時刻表マークを押すと時刻と編成の投稿が見られます。駅時刻表では駅の時刻、通過時刻表では線路上の地点の時刻が見られます。編成表では編成を検索できます。編成の投稿は、今日の運用に入っている列車だけが対象です。</p>
+    <h3>4. 使い方</h3><p>運用一覧ではその日の運用と列車を見られ、列車のマスをタップすると時刻、運用の行をタップするとその運用の列車一覧が見られます。在線位置では、時刻表から計算した列車の位置を路線図に表示します。列車をタップすると種別・列車番号・行先・編成・運用が表示され、時刻表マークを押すと時刻と編成の投稿が見られます。駅時刻表では駅の時刻、通過時刻表では線路上の地点の時刻が見られます。編成表では、形式の複数選択や車号検索で編成を絞り込めます。編成の投稿は、今日の運用に入っている列車だけが対象です。</p>
     <h3>5. 投稿について</h3><p>編成の投稿は、ほかの利用者にも表示されます。投稿した本人と管理者が取り消すことができます。事実と異なる投稿や、ほかの利用者の迷惑になる投稿は、管理者が削除することがあります。</p>
     <h3>6. 時刻と位置について</h3><p>表示する時刻と列車の位置は、時刻表データから計算したものです。実際の運行とは異なる場合があります。秒単位で表示する時刻は、標準運転時分をもとに計算した予測であり、実際の時刻と異なる場合があります。遅れや運休には対応していません。乗車の際は、公式の時刻表や運行情報を確認してください。</p>
     <h3>7. 禁止事項</h3><p>ほかの利用者の迷惑になる行為、アカウントの不正利用、アプリの仕組みを壊す行為はやめてください。</p>
@@ -1163,25 +1178,60 @@ function renderSheet(){
   }
 }
 let calYM=''; // カレンダーで表示中の年月 'YYYY-MM'
-function openCal(){const [y,m]=ymd(selDate);calYM=y+'-'+String(m).padStart(2,'0');openSheet({type:'cal'})}
-function renderCal(){ // 日付ごとのダイヤのカレンダー(シート)。各日にダイヤ名を出し、指定がある日は「指定」のマークを付ける
+let calEditMode=false,calEdit='',calMsg='',calBusy=false; // 管理者の編集モード・編集中の日・保存の結果・保存中かどうか
+function openCal(){const [y,m]=ymd(selDate);calYM=y+'-'+String(m).padStart(2,'0');calEditMode=false;calEdit='';calMsg='';openSheet({type:'cal'})}
+function renderCal(){ // 日付ごとのダイヤのカレンダー(シート)。各日にダイヤ名を出し、指定がある日は色と「指定」のマークで分かるようにする。管理者は編集モードでその場で指定を変えられる
   if(!/^\d{4}-\d{2}$/.test(calYM)){const [y,m]=ymd(selDate);calYM=y+'-'+String(m).padStart(2,'0')}
   const [y,m]=calYM.split('-').map(Number);
   const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),dim=new Date(Date.UTC(y,m,0)).getUTCDate();
   const dd=(M.cfg&&M.cfg.dateDias)||{};
-  let cells='';
+  let cells='',monthSpecs=0;
   for(let k=0;k<first;k++)cells+='<span></span>';
   for(let d=1;d<=dim;d++){
     const s=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-    const r=dateDia(s)||diaFor(dayType(s)),nm=M.dias[r.i].name,t=dayType(s);
+    const r=dateDia(s)||diaFor(dayType(s)),nm=M.dias[r.i].name,t=dayType(s),spec=dd[s]!=null;
+    if(spec)monthSpecs++;
     const col=t==='s'?'#1d64c8':t==='h'?'#d64545':'inherit';
-    cells+=`<button data-cd="${s}" class="${s===selDate?'sel':''}${s===svcDate()?' today':''}" title="${s} ${nm}${r.byDate?'（日付指定）':''}"><b>${d}</b><small style="color:${col}">${esc(nm)}</small>${r.byDate?'<i class="mk">指定</i>':''}</button>`}
+    cells+=`<button data-cd="${s}" class="${s===selDate?'sel':''}${s===svcDate()?' today':''}${spec?' spec':''}${isAdmin&&calEditMode&&s===calEdit?' editing':''}" title="${s} ${nm}${spec?`（指定：${esc(dd[s])}）`:''}"><b>${d}</b><small style="color:${col}">${esc(nm)}</small>${spec?'<i class="mk">指定</i>':''}</button>`}
   const specs=Object.keys(dd).sort();
+  const wd=s=>'日月火水木金土'[dow(s)];
+  let panel='';
+  if(isAdmin&&calEditMode&&calEdit){
+    const autoNm=M.dias[diaFor(dayType(calEdit)).i].name,cur=dd[calEdit]||'';
+    panel=`<div class="caled"><b>${esc(calEdit)}（${wd(calEdit)}）の指定</b>
+    <div class="mute" style="font-size:12px">自動なら${esc(autoNm)}ダイヤ${cur?`／いまの指定：${esc(cur)}`:'／いまは指定なし'}</div>
+    <div class="row"><select id="caldia" aria-label="指定するダイヤ"${calBusy?' disabled':''}><option value=""${cur?'':' selected'}>自動（指定なし）</option>${M.dias.map(d=>`<option value="${esc(d.name)}"${d.name===cur?' selected':''}>${esc(d.name)}</option>`).join('')}${cur&&!M.dias.some(d=>d.name===cur)?`<option value="${esc(cur)}" selected>${esc(cur)}（この路線にないダイヤ）</option>`:''}</select>
+    <button class="pri" data-calact="save"${calBusy?' disabled':''}>保存する</button>${cur?`<button data-calact="clear"${calBusy?' disabled':''}>指定を解除</button>`:''}<button data-calact="close">閉じる</button></div></div>`}
+  const hint=isAdmin&&calEditMode?'編集モードです。日をタップすると、その日の指定を下で編集できます（その日には移動しません）。保存すると全員に反映されます'
+    :`日をタップすると、その日のダイヤに移動します。「指定」は日付ごとに指定したダイヤです${monthSpecs?`（この月は${monthSpecs}日）`:''}${isAdmin?'。「指定を編集」を押すと、このカレンダーから指定を変えられます':''}`;
   $('#sh').innerHTML=`<div><b style="font-size:17px">日付ごとのダイヤ</b><div class="mute">${y}年${m}月</div></div><button id="cls" aria-label="閉じる">×</button>`;
-  $('#sb').innerHTML=`<div class="row" style="justify-content:space-between"><button data-cal="-1">‹ 前の月</button><button data-cal="0">今月</button><button data-cal="1">次の月 ›</button></div>
+  $('#sb').innerHTML=`<div class="row" style="justify-content:space-between"><button data-cal="-1">‹ 前の月</button><button data-cal="0">今月</button><button data-cal="1">次の月 ›</button>${isAdmin?`<button data-caled="1" aria-pressed="${calEditMode}"${calEditMode?' class="pri on"':''}>指定を編集</button>`:''}</div>
   <div class="cal"><span class="cw">日</span><span class="cw">月</span><span class="cw">火</span><span class="cw">水</span><span class="cw">木</span><span class="cw">金</span><span class="cw">土</span>${cells}</div>
-  <p class="mute">日をタップすると、その日のダイヤに移動します。「指定」は日付ごとに指定したダイヤです。日付ごとの指定は、管理者画面の「路線・ダイヤ」で変えられます</p>
-  ${specs.length?`<details><summary>指定している日(${specs.length})</summary><div class="cx2">${specs.map(s=>`${esc(s)}（${esc(dd[s])}）`).join('<br>')}</div></details>`:''}`}
+  ${panel}
+  ${calMsg?`<div class="${calMsg.startsWith('保存できませんでした')?'cwarn':'mute'}" role="status" style="margin-top:8px">${esc(calMsg)}</div>`:''}
+  <p class="mute">${hint}</p>
+  ${specs.length?`<details${isAdmin&&calEditMode?' open':''}><summary>指定している日(${specs.length})</summary><div class="speclist">${specs.map(s=>{const a=M.dias[diaFor(dayType(s)).i].name;return `<button data-cs="${esc(s)}">${esc(s)}（${wd(s)}） ${esc(dd[s])}ダイヤ${a!==dd[s]?`<span class="mute">（自動なら${esc(a)}）</span>`:''}</button>`}).join('')}</div></details>`:''}`}
+async function calSaveDia(val){ // カレンダーから日付指定を保存する(管理者のみ。保存先は管理者画面と同じ line_settings)
+  if(!isAdmin||calBusy||!/^\d{4}-\d{2}-\d{2}$/.test(calEdit))return;
+  const date=calEdit,draft=admFix(M.cfgRaw||{});
+  if(!draft.dateDias)draft.dateDias={};
+  if(val)draft.dateDias[date]=val;else delete draft.dateDias[date];
+  const {data}=admClean(draft);
+  calBusy=true;calMsg='保存中…';renderCal();
+  const {error}=await sb.from('line_settings').upsert({file:lineFile,config:data,updated_at:new Date().toISOString()});
+  calBusy=false;
+  if(error){calMsg='保存できませんでした: '+(error.message||'');renderCal();return} // 失敗したら表示は変えない(実態と食い違わせない)
+  if(adm)adm.draft.dateDias=clone(data.dateDias||{}); // 管理者画面の下書きにも入れる(あとで管理者画面を保存しても戻らないように)
+  calMsg=`保存しました（${date}：${val?val+'ダイヤ':'指定を解除'}）`;
+  if(M.cfg){ // 設定が読み込めているときは、その場で反映する(画面を読み直さない)
+    M.cfg.dateDias=clone(data.dateDias||{});
+    if(M.cfgRaw){if(data.dateDias)M.cfgRaw.dateDias=clone(data.dateDias);else delete M.cfgRaw.dateDias}
+    applyDate();refresh();lastHtml=null;draw();renderCal();return}
+  // 設定がまだないときは、管理者画面の保存と同じく読み直して反映する
+  const prevDate=selDate,prevYM=calYM;
+  pendingCfg={text:JSON.stringify(data),err:'',src:'db'};
+  afterSetup=()=>{selDate=prevDate;$('#dsel').value=$('#mdate').value=prevDate;applyDate();calYM=prevYM;calEditMode=true;calEdit=date;openSheet({type:'cal'})};
+  loadFile(lastFile)}
 function markRows(){
   if(!sh||sh.type!=='tr')return;const tr=cur[sh.ids[sh.act]],w=where(tr,T);
   const e=$('#sst');if(e)e.innerHTML=`<span class="mute">${esc(statusOf(tr))}</span>`;
@@ -1191,7 +1241,12 @@ function markRows(){
 }
 function info(){markRows()}
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('#cls'))closeSheet();const dd=e.target.closest('[data-dir]');if(dd&&sh&&sh.type==='st'){ttDir=+dd.dataset.dir;renderSheet();$('#sb').scrollTop=0}const t=e.target.closest('[data-act]');if(t){sh.act=+t.dataset.act;selIds=new Set([sh.ids[sh.act]]);renderSheet();draw()}
-  if(sh&&sh.type==='cal'){const cb=e.target.closest('[data-cal]');if(cb){const n=+cb.dataset.cal;if(n===0){const [y0,m0]=ymd(svcDate());calYM=y0+'-'+String(m0).padStart(2,'0')}else{const [y,m]=calYM.split('-').map(Number),u=new Date(Date.UTC(y,m-1+n,1));calYM=u.getUTCFullYear()+'-'+String(u.getUTCMonth()+1).padStart(2,'0')}renderCal();return}const cd=e.target.closest('[data-cd]');if(cd){const d=cd.dataset.cd;closeSheet();setDate(d);return}}});
+  if(sh&&sh.type==='cal'){
+    const tg=e.target.closest('[data-caled]');if(tg&&isAdmin){calEditMode=!calEditMode;if(!calEditMode)calEdit='';calMsg='';renderCal();return}
+    const act=e.target.closest('[data-calact]');if(act&&isAdmin){if(act.dataset.calact==='save'){const sel=$('#caldia');calSaveDia(sel?sel.value:'')}else if(act.dataset.calact==='clear')calSaveDia('');else{calEdit='';renderCal()}return}
+    const cs=e.target.closest('[data-cs]');if(cs){const d=cs.dataset.cs;if(isAdmin){calEditMode=true;calEdit=d;calYM=d.slice(0,7);calMsg='';renderCal()}else{closeSheet();setDate(d)}return}
+    const cb=e.target.closest('[data-cal]');if(cb){const n=+cb.dataset.cal;if(n===0){const [y0,m0]=ymd(svcDate());calYM=y0+'-'+String(m0).padStart(2,'0')}else{const [y,m]=calYM.split('-').map(Number),u=new Date(Date.UTC(y,m-1+n,1));calYM=u.getUTCFullYear()+'-'+String(u.getUTCMonth()+1).padStart(2,'0')}renderCal();return}
+    const cd=e.target.closest('[data-cd]');if(cd){const d=cd.dataset.cd;if(isAdmin&&calEditMode){calEdit=d;calMsg='';renderCal();return}closeSheet();setDate(d);return}}});
 try{const t=localStorage.getItem('thm');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(t==='auto')document.documentElement.removeAttribute('data-theme')}catch(e){}
 
 function loadFile(f){
@@ -1314,6 +1369,10 @@ function fmGroupOf(f){ // 編成のグループ。設定ファイルの formatio
 function fmGroupNames(L){ // 編成表に出すグループ名の並び(設定ファイルの順で、編成のあるものだけ。「その他」は最後)
   const names=[];for(const g of curFmGroups())if(!names.includes(g.name))names.push(g.name);
   return names.filter(nm=>L.some(f=>fmGroupOf(f)===nm)).concat(L.some(f=>!fmGroupOf(f))?['その他']:[])}
+function fmCmp(order){ // 編成の並び順。管理者画面で決めた順(formationOrder)を先に、入っていない編成は編成番号順で後ろに
+  const ix=new Map((order||[]).map((n,i)=>[nk(n),i]));
+  return (a,b)=>{const x=ix.has(nk(a.number))?ix.get(nk(a.number)):1e9,y=ix.has(nk(b.number))?ix.get(nk(b.number)):1e9;
+    return x-y||a.number.localeCompare(b.number,'ja',{numeric:true})}}
 function groupNames(o){ // 運用のグループ分けがなければ []
   const names=[];for(const g of curGroups())if(!names.includes(g.name))names.push(g.name);
   for(const x of o)if(x.group&&!names.includes(x.group))names.push(x.group);
@@ -1674,7 +1733,7 @@ $('#pb').onclick=async()=>{
 $('#sheet').addEventListener('click',e=>{
   const t=e.target.closest('[data-t]');
   if(t&&sh&&sh.type==='st'){const id=+t.dataset.t;selIds=new Set([id]);lastHtml=null;openSheet({type:'tr',ids:[id],act:0,from:{type:'st',i:sh.i}});draw();return}
-  const fv=e.target.closest('[data-fv]');if(fv){const n=fv.dataset.fv;closeSheet();showView('fv');$('#fq').value=n;renderFv();return}
+  const fv=e.target.closest('[data-fv]');if(fv){const n=fv.dataset.fv;closeSheet();fvSel.clear();showView('fv');$('#fq').value=n;$('#fcq').value='';renderFv();return}
   if(e.target.closest('[data-back]')&&sh&&sh.from){const f=sh.from;selIds=new Set();lastHtml=null;openSheet({...f});draw()}});
 const nav=e=>{const pp=e.target.closest('[data-oppost]');
   if(pp){const o=(cur.ops||[])[curOp];if(o&&selDate===svcDate())openPopOp(o,pp);return} // 運用自体に編成を投稿する(列車からではなく)
@@ -1798,21 +1857,38 @@ function fmDiagram(f){ // 編成図。1号車(Tc側・西唐津方面)を左に�
   const st=HEX.test(f.stripe||'')?f.stripe:'';
   return `<div class="fdiag"><div class="fdir"><span>← 西唐津方面</span><span>福岡空港・貝塚方面 →</span></div><div class="fcars">${cars.map(c=>`<span class="fcar"><span class="fcty">${esc(c.type||'')}</span><span class="fcno">${esc(c.no)}</span>${st?`<i class="fcst" style="background:${st}"></i>`:''}</span>`).join('<span class="fclink" aria-hidden="true"></span>')}</div></div>`}
 const clockSvg='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const fvCol=new Set(); // たたんだ形式グループ(検索中はすべて展開する)
-function renderFv(){
-  const q=nk($('#fq').value),L=[...FM.values()].filter(f=>!q||nk(f.number).includes(q)||nk(fmGroupOf(f)).includes(q)||nk(f.owner).includes(q)||f.cars.some(c=>nk(c.no).includes(q))).sort((a,b)=>a.number.localeCompare(b.number,'ja',{numeric:true}));
+const fvCol=new Set(); // たたんだ形式グループ(絞り込み中はすべて展開する)
+const fvSel=new Set(); // 絞り込みで選んだ形式(複数選択可。何も選んでいなければ全部出す)
+function renderFv(){ // 編成表(公開画面)。形式の複数選択＋編成番号などの検索＋車号検索で絞り込める
+  const all=[...FM.values()].sort(fmCmp(M.cfg&&M.cfg.formationOrder));
+  const names=fmGroupNames(all);
+  if(FM.size)for(const nm of[...fvSel])if(!names.includes(nm))fvSel.delete(nm); // ダイヤが変わって無くなった形式の選択は外す
+  const q=nk($('#fq').value),cq=nk($('#fcq').value);
+  const filtering=!!(q||cq||fvSel.size);
+  const L=all.filter(f=>(!fvSel.size||fvSel.has(fmGroupOf(f)||'その他'))
+    &&(!q||nk(f.number).includes(q)||nk(fmGroupOf(f)).includes(q)||nk(f.owner).includes(q)||f.cars.some(c=>nk(c.no).includes(q)))
+    &&(!cq||f.cars.some(c=>nk(c.no).includes(cq))));
+  const fvf=$('#fvf');
+  if(fvf)fvf.innerHTML=FM.size?`<div class="fvchips" role="group" aria-label="形式で絞り込む">${names.map(nm=>{const gc=fmGrpColor(nm),n=all.filter(f=>(fmGroupOf(f)||'その他')===nm).length;
+    return `<button class="fvchip${fvSel.has(nm)?' on':''}" data-fsel="${esc(nm)}" aria-pressed="${fvSel.has(nm)}">${gc?`<i style="background:${gc}"></i>`:''}${esc(nm)}<small>${n}編成</small></button>`}).join('')}${filtering?'<button class="fvchip" data-fclear="1">絞り込みを解除</button>':''}</div>
+  <div class="fvcnt">${filtering?`${L.length}編成を表示中（全${all.length}編成）`:`全${all.length}編成`}${fvSel.size?'。形式は複数選べます':''}</div>`:'';
   const today=new Map();for(const p of posts)if(!today.has(nk(p.formation)))today.set(nk(p.formation),p);
   const card=f=>{const t=today.get(nk(f.number));
     return `<div class="fr"><div class="fh"><img class="fi" src="${esc(f.icon||PHU())}" width="38" height="53" alt=""><b class="fno">${esc(f.number)} 編成</b><button class="ib" data-fh="${esc(f.number)}" title="運用の履歴" aria-label="${esc(f.number)}の運用の履歴">${clockSvg}</button></div><div class="fcs">${fmDiagram(f)}</div>
     <div class="fn">${f.owner?`所 ${esc(f.owner)}`:''}${f.owner&&(f.remark||t)?'  ':''}${esc(f.remark)}${t?`  ${selDate===svcDate()?'本日':esc(selDate)}: 運用 ${esc(t.unit)}`:''}</div></div>`};
   let body='';
-  if(L.length)for(const nm of fmGroupNames(L)){const fl=L.filter(f=>(fmGroupOf(f)||'その他')===nm),c=q?'':fvCol.has(nm),gc=fmGrpColor(nm); // 検索中はグループをたたまない
+  if(L.length)for(const nm of fmGroupNames(L)){const fl=L.filter(f=>(fmGroupOf(f)||'その他')===nm),c=filtering?'':fvCol.has(nm),gc=fmGrpColor(nm); // 絞り込み中はグループをたたまない
     body+=`<div class="fgh"><button class="gb" data-fg="${esc(nm)}" aria-expanded="${!c}">${gc?`<i style="background:${gc}"></i>`:''}${esc(nm)}<small>${fl.length}編成</small><span aria-hidden="true">${c?'▸':'▾'}</span></button></div>`;if(!c)body+=fl.map(card).join('')}
   $('#fl').innerHTML=L.length?body:`<div class="mute" style="padding:20px 0">${fmErr?'編成表を読み込めませんでした(データベースの準備(admin.sql)がまだかもしれません)':FM.size?'あてはまる編成がありません':'編成表がまだ登録されていません'+(isAdmin?'。「編成を管理」から登録できます':'')}</div>`;
 }
 $('#fq').addEventListener('input',renderFv);
+$('#fcq').addEventListener('input',renderFv);
 $('#fadm').onclick=()=>admOpen('fm');
-$('#fv').addEventListener('click',e=>{const g=e.target.closest('[data-fg]');if(g){const k=g.dataset.fg;fvCol.has(k)?fvCol.delete(k):fvCol.add(k);renderFv();return}const h=e.target.closest('[data-fh]');if(h)openSheet({type:'fmh',n:h.dataset.fh})});
+$('#fv').addEventListener('click',e=>{
+  const fs=e.target.closest('[data-fsel]');if(fs){const k=fs.dataset.fsel;fvSel.has(k)?fvSel.delete(k):fvSel.add(k);renderFv();return}
+  if(e.target.closest('[data-fclear]')){fvSel.clear();$('#fq').value='';$('#fcq').value='';renderFv();return}
+  const g=e.target.closest('[data-fg]');if(g){const k=g.dataset.fg;fvCol.has(k)?fvCol.delete(k):fvCol.add(k);renderFv();return}
+  const h=e.target.closest('[data-fh]');if(h)openSheet({type:'fmh',n:h.dataset.fh})});
 async function renderFmh(){ // 編成の運用の履歴(最近の投稿)
   const n=sh.n,f=fmReg(n);
   $('#sh').innerHTML=`<div><b style="font-size:17px">${esc(n)} の運用の履歴</b><div class="mute">最近60件の投稿</div></div><button id="cls" aria-label="閉じる">×</button>`;$('#sb').innerHTML='<div class="spin sm" role="status" aria-label="読み込み中"></div>';
@@ -2498,8 +2574,8 @@ function readCfg(text){ // 検証して、使える設定だけを取り出す�
   const res={cfg:null,errors:[],warns:[]},E=res.errors,W=res.warns;let j;
   try{j=JSON.parse(jsonLoose(text))}catch(e){E.push('JSONとして読めません: '+e.message);return res}
   if(!j||typeof j!=='object'||Array.isArray(j)){E.push('最上位は { } の形にしてください');return res}
-  for(const k of Object.keys(j))if(!['segments','types','distances','groups','formationGroups','operations','order','dias','track','stationCoords','dateDias'].includes(k))W.push(`不明な項目「${k}」は無視します`);
-  const cfg={segments:[],types:{},distances:[],distKm:new Map(),common:{operations:[],groups:[],formationGroups:[],order:[]},dias:{},dateDias:{},trackLines:[],stationCoords:{}},arr=(o,k)=>o[k]==null?[]:Array.isArray(o[k])?o[k]:(W.push(`${k} は [ ] の形にしてください`),[]);
+  for(const k of Object.keys(j))if(!['segments','types','distances','groups','formationGroups','operations','order','dias','track','stationCoords','dateDias','formationOrder'].includes(k))W.push(`不明な項目「${k}」は無視します`);
+  const cfg={segments:[],types:{},distances:[],distKm:new Map(),common:{operations:[],groups:[],formationGroups:[],order:[]},dias:{},dateDias:{},formationOrder:[],trackLines:[],stationCoords:{}},arr=(o,k)=>o[k]==null?[]:Array.isArray(o[k])?o[k]:(W.push(`${k} は [ ] の形にしてください`),[]);
   const okName=x=>typeof x==='string'&&x.trim()&&x.length<=60;
   const bucket=()=>({operations:[],groups:[],formationGroups:[],order:[]});
   const parseGroups=(list,arr,lb,kind)=>list.slice(0,100).forEach((g,n)=>{const L=`${lb}[${n+1}]`;
@@ -2562,6 +2638,9 @@ function readCfg(text){ // 検証して、使える設定だけを取り出す�
     for(const i of ids)cfg.types[i]={...(cfg.types[i]||{}),...o}}
   parseGroups(arr(j,'groups'),cfg.common.groups,'groups','運用');
   parseGroups(arr(j,'formationGroups'),cfg.common.formationGroups,'formationGroups','編成');
+  if(j.formationOrder!=null){ // 編成表の並び順(編成番号の並び。管理者画面の編成一覧で ↑↓ すると入る)
+    if(!Array.isArray(j.formationOrder))W.push('formationOrder は [ ] の形にしてください');
+    else cfg.formationOrder=[...new Set(j.formationOrder.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))].slice(0,500)}
   parseOps(arr(j,'operations'),cfg.common,'operations');
   parseOrder(j.order,cfg.common);
   if(j.dateDias!=null){ // 日付ごとのダイヤ指定。指定がある日は曜日・祝日の自動判定より優先。知らないダイヤ名でも、設定は残しておく
@@ -2696,6 +2775,8 @@ const CFG_EXAMPLE=String.raw`{
       ]
     }
   },
+  // 編成表の並び順(編成番号の並び。入っていない編成は番号順で後ろに。ふつうは管理者画面の編成一覧で ↑↓ します)
+  // "formationOrder": ["25", "26", "01", "02"],
   // 日付ごとのダイヤ指定(特別ダイヤの日など)。日付は YYYY-MM-DD、ダイヤ名は oud のダイヤ名そのもの
   //   指定がある日は、曜日・祝日の自動判定より指定が優先されます
   // "dateDias": {
@@ -2740,6 +2821,7 @@ function admFix(d){ // 画面で扱いやすい形にそろえる。運用の設
     formationGroups:arr(d.formationGroups).map(grp),
     operations:[],
     order:(Array.isArray(d.order)?d.order:[]).map(String),
+    formationOrder:(Array.isArray(d.formationOrder)?d.formationOrder:[]).map(String),
     dateDias:dd,
     dias:{}};
   // 旧形式: dia が付いた自作の運用は、そのダイヤのものとして移す(dia はもう要らないので落とす)
@@ -2819,11 +2901,15 @@ function admDateDia(){ // 日付ごとのダイヤ指定の編集(路線・ダ�
 // ---- 編成 ----
 function admFm(){
   if(adm.fm)return admFmForm();
-  const L=[...FM.values()].sort((a,b)=>a.number.localeCompare(b.number,'ja',{numeric:true})),un=[...new Set(posts.map(p=>p.formation))].filter(x=>!fmReg(x));
+  const L=[...FM.values()].sort(fmCmp(adm.draft.formationOrder)),un=[...new Set(posts.map(p=>p.formation))].filter(x=>!fmReg(x));
+  const card=(f,fl,i)=>`<div class="fr"><div class="fh"><img class="fi" src="${esc(f.icon||PHU())}" width="30" height="42" alt=""><b class="fno">${esc(f.number)} 編成</b></div><div class="fcs">${fmDiagram(f)||'<span class="mute">車両が未登録です</span>'}</div><div class="fn">${f.owner?'所 '+esc(f.owner)+'  ':''}${esc(f.remark)}</div><div class="row" style="justify-content:center"><button data-a="fm-edit" data-n="${esc(f.number)}">編集</button><button data-a="fm-del" data-n="${esc(f.number)}">削除</button><span class="mvb"><button data-a="fm-up" data-n="${esc(f.number)}" aria-label="${esc(f.number)}編成を上へ"${i===0?' disabled':''}>↑</button><button data-a="fm-down" data-n="${esc(f.number)}" aria-label="${esc(f.number)}編成を下へ"${i===fl.length-1?' disabled':''}>↓</button></span></div></div>`;
+  const groups=fmGroupNames(L).map(nm=>{const fl=L.filter(f=>(fmGroupOf(f)||'その他')===nm),gc=fmGrpColor(nm);
+    return `<div class="fgh"><div class="gb">${gc?`<i style="background:${gc}"></i>`:''}${esc(nm)}<small>${fl.length}編成</small></div></div>${fl.map((f,i)=>card(f,fl,i)).join('')}`}).join('');
   return `${fmErr?`<div class="wnote">編成表のデータベースを読み込めませんでした(${esc(fmErr)})。supabase/admin.sql を実行したか確認してください</div>`:''}
   <div class="row" style="margin:6px 0"><button class="pri" data-a="fm-new">＋ 編成を追加</button></div>
   ${un.length?`<div class="wnote">投稿されているが、編成表に未登録: ${un.map(x=>`<button data-a="fm-new" data-n="${esc(x)}">${esc(x)}</button>`).join(' ')}</div>`:''}
-  ${L.map(f=>`<div class="fr"><div class="fh"><img class="fi" src="${esc(f.icon||PHU())}" width="30" height="42" alt=""><b class="fno">${esc(f.number)} 編成</b></div><div class="fcs">${fmDiagram(f)||'<span class="mute">車両が未登録です</span>'}</div><div class="fn">${f.owner?'所 '+esc(f.owner)+'  ':''}${esc(f.remark)}</div><div class="row" style="justify-content:center"><button data-a="fm-edit" data-n="${esc(f.number)}">編集</button><button data-a="fm-del" data-n="${esc(f.number)}">削除</button></div></div>`).join('')||'<div class="mute" style="padding:12px 0">編成がまだ登録されていません</div>'}`}
+  ${L.length?'<p class="mute">↑↓で編成表の並び順（形式グループの中）を変えられます。並び順は、下の「保存して反映」で保存されます</p>':''}
+  ${groups||'<div class="mute" style="padding:12px 0">編成がまだ登録されていません</div>'}`}
 function carRows(f){return f.cars.map((c,i)=>`<div class="orow"><span style="min-width:3.2em">${i+1}号車</span><input list="fmtypes" data-fc="${i}.type" value="${esc(c.type||'')}" placeholder="形式 例 Tc" maxlength="8" style="width:4.5em" aria-label="${i+1}号車の形式"><input data-fc="${i}.no" value="${esc(c.no)}" placeholder="車号 例 1512" maxlength="12" style="width:7.5em" aria-label="${i+1}号車の車号"><span class="mvb"><button data-a="car-up" data-i="${i}" aria-label="上へ">↑</button><button data-a="car-down" data-i="${i}" aria-label="下へ">↓</button><button data-a="car-del" data-i="${i}" aria-label="削除">×</button></span></div>`).join('')}
 function admFmForm(){const f=adm.fm;
   return `<div class="ac"><h3>${f.isNew?'編成を追加':esc(f.number)+' を編集'}</h3>
@@ -3091,6 +3177,8 @@ function admClean(draft){ // 保存する形に整える。列車の入ってい
   d.operations=cleanOps(d.operations,'共通');
   d.operations.forEach(o=>{if(!o.group)delete o.group});
   if(!d.order.length)delete d.order;
+  d.formationOrder=[...new Set((d.formationOrder||[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))];
+  if(!d.formationOrder.length)delete d.formationOrder;
   const dias={};for(const [dn,b] of Object.entries(d.dias||{})){
     const ops=cleanOps(b.operations,dn);ops.forEach(o=>{if(!o.group)delete o.group});
     const grps=(b.groups||[]).filter(g=>g.name);grps.forEach(g=>{if(!g.match)delete g.match});
@@ -3147,6 +3235,14 @@ $('#adm').addEventListener('click',async e=>{
       const {error}=await sb.from('formations').delete().eq('file',lineFile).eq('number',n);
       if(error){alert('削除できませんでした: '+(error.message||''));return}
       await loadFormations(lineFile);renderAdm();refresh();return}
+    case 'fm-up':case 'fm-down':{ // 編成表の並び順(形式グループの中)。下の「保存して反映」で保存される
+      const all=[...FM.values()].sort(fmCmp(adm.draft.formationOrder));
+      const flat=fmGroupNames(all).flatMap(nm=>all.filter(f=>(fmGroupOf(f)||'その他')===nm));
+      const idx=flat.findIndex(f=>f.number===t.dataset.n);if(idx<0)return;
+      const grp=fmGroupOf(flat[idx])||'その他',j=idx+(a==='fm-up'?-1:1);
+      if(j<0||j>=flat.length||(fmGroupOf(flat[j])||'その他')!==grp)return;
+      [flat[idx],flat[j]]=[flat[j],flat[idx]];
+      adm.draft.formationOrder=flat.map(f=>f.number);rerender();return}
     case 'stripe-clear':adm.fm.stripe='';renderAdm();return;
     case 'ic-clear':adm.fm.iconData='';adm.fm.icon='';renderAdm();return;
     case 'car-add':if(adm.fm.cars.length<30){adm.fm.cars.push({no:'',type:''});renderAdm()}return;
