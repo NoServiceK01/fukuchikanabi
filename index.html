@@ -1451,7 +1451,7 @@ function showView(v,i){
   closeTrPop(); // 画面を切り替えたら列車ポップアップは閉じる
   for(const el of VIEWS)show(el,false);show('#gm',false);sh=null;selIds=new Set();show('#bnav',true);view=v;if(v!=='map'&&typeof shActive!=='undefined'){shActive=false;var _st=document.getElementById('shtop');if(_st)_st.style.display='none';}
   applyDate();placeDbar(v);show('#svc',v!=='adm');renderSvc();setHH();
-  if(v==='map'){show('#mctl',true);lastHtml=null;if(typeof showMap==='function')showMap(mapMode);else{show('#mn',true);goLive()}}
+  if(v==='map'){show('#mctl',true);lastHtml=null;if(typeof showMap==='function')showMap(mapMode);else{show('#mn',true);draw()}}
   else if(v==='op'){curOp=i;show('#ov',true);renderOp();scrollTo(0,0)}
   else if(v==='tt'){show('#tv',true);showTt(ttMode)}
   else if(v==='dg'){show('#dg',true);renderDg();scrollTo(0,0)}
@@ -23620,7 +23620,11 @@ function showMap(mode){
     shUpdateBtn();
     show('#mn', true);
     try{ shFitBottom(); }catch(e){} // round 16: pin the bar with the real nav height when returning to the schematic live view
-    goLive();
+    // Returning to the schematic view must not turn realtime on or jump
+    // the clock/date (2026-12-21): keep live/T/selDate as they were.
+    // shSnapLiveToNow only catches up when realtime was already on.
+    shSnapLiveToNow();
+    draw();
     try{ if(typeof restoreMapScroll==='function') restoreMapScroll(); }catch(e){} // back to where the schematic was scrolled to
   }
   try{ if(typeof saveLast==='function') saveLast(); }catch(e){}
