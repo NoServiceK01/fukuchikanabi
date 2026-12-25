@@ -824,45 +824,33 @@ header h1{margin:0;font-size:19px;letter-spacing:.03em}.mb{min-width:44px;paddin
 #bnav{grid-template-columns:repeat(6,1fr)}
 #bnav button{font-size:min(11px,2.6vw);padding:0 1px;letter-spacing:-.02em}
 #bnav svg{width:min(24px,6.4vw);height:min(24px,6.4vw)}
-/* 駅タップの吹き出し（駅の丸からしっぽ付きで出る。列車ポップアップと同じ形） */
-#stpop{position:fixed;z-index:10;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:14px 16px;width:max-content;max-width:calc(100vw - 16px);text-align:center}
-#stpop.hide{display:none}
-#stpop:after{content:"";position:absolute;left:calc(var(--cx,50%) - 6px);bottom:-6px;width:10px;height:10px;background:var(--panel);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:rotate(45deg)}
-#stpop.below:after{bottom:auto;top:-6px;border-right:0;border-bottom:0;border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
-#stpop .sp-name{font-size:19px;font-weight:800}
-#stpop .sp-line{font-size:13px;color:var(--mute);margin:2px 0 10px}
-#stpop .sp-btns{display:flex;gap:8px}
-#stpop .sp-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
-#stpop .sp-btns svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#stpop .sp-close{position:absolute;right:6px;top:4px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;padding:6px}
+/* 駅タップの詳細（下から出るシート #sheet の中。スクロールできる） */
+.sp-line{font-size:13px;color:var(--mute);margin:2px 0 0}
+.sp-btns{display:flex;gap:8px;max-width:560px;margin:10px auto 0}
+.sp-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
+.sp-btns svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* 駅設備位置（階段・エレベーター・エスカレーターが何号車付近か。2026-12-24追加） */
-#stpop .sp-fac{width:min(330px,calc(100vw - 48px));margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);text-align:left}
-#stpop .sp-fac-t{font-size:13px;font-weight:800;text-align:center}
-#stpop .sp-fac-dir{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin:6px 0 2px}
-#stpop .sp-fac-marks{position:relative;height:34px}
-#stpop .sp-fac-mark{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:800;line-height:1;white-space:nowrap}
-#stpop .sp-fac-mark i{font-style:normal;padding:2px 4px;border-radius:5px;color:#fff}
-#stpop .sp-fac-mark:after{content:"";width:2px;height:7px;background:currentColor;opacity:.55}
-#stpop .sp-fac-mark.st{color:#2f8fd0}#stpop .sp-fac-mark.st i{background:#2f8fd0}
-#stpop .sp-fac-mark.ev{color:#1d9e75}#stpop .sp-fac-mark.ev i{background:#1d9e75}
-#stpop .sp-fac-mark.esc{color:#d98c00}#stpop .sp-fac-mark.esc i{background:#d98c00}
-#stpop .sp-fac-band{display:flex;gap:3px}
-#stpop .sp-fac-car{flex:1;text-align:center;font-size:12px;font-weight:700;padding:6px 0 5px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
-#stpop .sp-fac-car small{display:block;font-size:9px;font-weight:600;color:var(--mute)}
-#stpop .sp-fac-note{font-size:11.5px;color:var(--mute);line-height:1.55;margin-top:7px}
-#stpop .sp-fac-note b{color:var(--ink)}
-#stpop .sp-fac-mark .sp-fac-mark:after{display:none}
-/* 設備位置図（自前描画。車両・設備位置・出口のみ。公式図の複製ではない） */
-#stpop .sp-fac-panel{border:1px solid var(--line);border-radius:9px;padding:7px 8px 8px;margin-top:7px;background:var(--panel)}
-#stpop .sp-fac-plabel{font-size:11.5px;font-weight:800;color:var(--ink);margin-bottom:5px}
-#stpop .sp-fac-exit{width:46%;margin:0 auto;background:#f5c400;color:#222;text-align:center;font-size:10.5px;font-weight:800;line-height:1.25;padding:2px 0;border-radius:3px}
-#stpop .sp-fac-plat{position:relative;height:40px;background:#c7cbd1;border-radius:4px;margin:3px 0}
-#stpop .sp-fac-ico{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:2px;align-items:center}
-#stpop .sp-fac-ico i{font-style:normal;background:#fff;color:#222;border:1.5px solid #333;border-radius:3px;font-size:9.5px;font-weight:800;line-height:1;padding:2px 3px;white-space:nowrap}
-#stpop .sp-fac-train{display:flex;gap:2px}
-#stpop .sp-fac-train span{flex:1;text-align:center;color:#fff;font-weight:800;font-size:14px;padding:5px 0 4px;background:#93a9c4;border-radius:4px}
-#stpop .sp-fac-train span:first-child{background:#d43a2f}
-#stpop .sp-fac-train span small{display:block;font-size:8.5px;font-weight:600;opacity:.9}
+.sp-fac{max-width:560px;margin:14px auto 0;padding-top:12px;border-top:1px solid var(--rule);text-align:left}
+.sp-fac-t{font-size:14px;font-weight:800;text-align:center}
+.sp-fac-line{font-size:13px;font-weight:800;margin:14px 0 2px}
+.sp-fac-note{font-size:11.5px;color:var(--mute);line-height:1.55;margin-top:7px}
+.sp-fac-note b{color:var(--ink)}
+/* 設備位置図（自前描画。駅ごとに一つの図: 島式=中央ホーム・両側に車両、
+   対向式=両側ホーム・中央に車両、単式=ホーム1面。公式図の複製ではない） */
+.sp-fac-diagram{border:1px solid var(--line);border-radius:9px;padding:7px 8px 8px;margin-top:7px;background:var(--panel)}
+.sp-fac-pf{font-size:11.5px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.sp-fac-dlabel{font-size:11px;font-weight:700;color:var(--mute);margin:5px 0 2px}
+.sp-fac-trainrow{position:relative;height:34px}
+.sp-fac-carbox{position:absolute;top:0;box-sizing:border-box;text-align:center;color:#fff;font-weight:800;font-size:14px;line-height:1.15;padding:3px 0 2px;background:#8a8f98;border:1px solid var(--panel);border-radius:4px}
+.sp-fac-carbox small{display:block;font-size:8.5px;font-weight:600;opacity:.9}
+.sp-fac-plat2{position:relative;height:40px;background:#c7cbd1;border-radius:4px;margin:3px 0}
+.sp-fac-plat2.tall{height:58px}
+.sp-fac-ico{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:2px;align-items:center}
+.sp-fac-ico i{font-style:normal;background:#fff;color:#222;border:1.5px solid #333;border-radius:3px;line-height:1;padding:2px;white-space:nowrap}
+.sp-fac-ico svg{display:block;width:13px;height:13px}
+.sp-fac-legend{display:flex;justify-content:center;gap:12px;margin-top:4px;font-size:11px;font-weight:700;color:var(--mute)}
+.sp-fac-legend span{display:inline-flex;align-items:center;gap:3px}
+.sp-fac-legend svg{width:13px;height:13px;background:#fff;border:1.5px solid #333;border-radius:3px;padding:1px}
 
 /* MapLibre GL JS 4.7.1 CSS — inlined so the page stays a single file */
 .maplibregl-map{font:12px/20px Helvetica Neue,Arial,Helvetica,sans-serif;overflow:hidden;position:relative;-webkit-tap-highlight-color:rgb(0 0 0/0)}.maplibregl-canvas{left:0;position:absolute;top:0}.maplibregl-map:fullscreen{height:100%;width:100%}.maplibregl-ctrl-group button.maplibregl-ctrl-compass{touch-action:none}.maplibregl-canvas-container.maplibregl-interactive,.maplibregl-ctrl-group button.maplibregl-ctrl-compass{cursor:grab;-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-canvas-container.maplibregl-interactive.maplibregl-track-pointer{cursor:pointer}.maplibregl-canvas-container.maplibregl-interactive:active,.maplibregl-ctrl-group button.maplibregl-ctrl-compass:active{cursor:grabbing}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-canvas-container.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:pinch-zoom}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas{touch-action:none}.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures,.maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures .maplibregl-canvas{touch-action:pan-x pan-y}.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-top-left,.maplibregl-ctrl-top-right{pointer-events:none;position:absolute;z-index:2}.maplibregl-ctrl-top-left{left:0;top:0}.maplibregl-ctrl-top-right{right:0;top:0}.maplibregl-ctrl-bottom-left{bottom:0;left:0}.maplibregl-ctrl-bottom-right{bottom:0;right:0}.maplibregl-ctrl{clear:both;pointer-events:auto;transform:translate(0)}.maplibregl-ctrl-top-left .maplibregl-ctrl{float:left;margin:10px 0 0 10px}.maplibregl-ctrl-top-right .maplibregl-ctrl{float:right;margin:10px 10px 0 0}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{float:left;margin:0 0 10px 10px}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{float:right;margin:0 10px 10px 0}.maplibregl-ctrl-group{background:#fff;border-radius:4px}.maplibregl-ctrl-group:not(:empty){box-shadow:0 0 0 2px rgba(0,0,0,.1)}@media (forced-colors:active){.maplibregl-ctrl-group:not(:empty){box-shadow:0 0 0 2px ButtonText}}.maplibregl-ctrl-group button{background-color:transparent;border:0;box-sizing:border-box;cursor:pointer;display:block;height:29px;outline:none;padding:0;width:29px}.maplibregl-ctrl-group button+button{border-top:1px solid #ddd}.maplibregl-ctrl button .maplibregl-ctrl-icon{background-position:50%;background-repeat:no-repeat;display:block;height:100%;width:100%}@media (forced-colors:active){.maplibregl-ctrl-icon{background-color:transparent}.maplibregl-ctrl-group button+button{border-top:1px solid ButtonText}}.maplibregl-ctrl button::-moz-focus-inner{border:0;padding:0}.maplibregl-ctrl-attrib-button:focus,.maplibregl-ctrl-group button:focus{box-shadow:0 0 2px 2px #0096ff}.maplibregl-ctrl button:disabled{cursor:not-allowed}.maplibregl-ctrl button:disabled .maplibregl-ctrl-icon{opacity:.25}.maplibregl-ctrl button:not(:disabled):hover{background-color:rgb(0 0 0/5%)}.maplibregl-ctrl-group button:focus:focus-visible{box-shadow:0 0 2px 2px #0096ff}.maplibregl-ctrl-group button:focus:not(:focus-visible){box-shadow:none}.maplibregl-ctrl-group button:focus:first-child{border-radius:4px 4px 0 0}.maplibregl-ctrl-group button:focus:last-child{border-radius:0 0 4px 4px}.maplibregl-ctrl-group button:focus:only-child{border-radius:inherit}.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E%3C/svg%3E")}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M18.5 16c-1.75 0-2.5.75-2.5 2.5V24h1l1.5-3 5.5 4 1-1-4-5.5 3-1.5v-1zM13 18.5c0-1.75-.75-2.5-2.5-2.5H5v1l3 1.5L4 24l1 1 5.5-4 1.5 3h1zm3-8c0 1.75.75 2.5 2.5 2.5H24v-1l-3-1.5L25 5l-1-1-5.5 4L17 5h-1zM10.5 13c1.75 0 2.5-.75 2.5-2.5V5h-1l-1.5 3L5 4 4 5l4 5.5L5 12v1z'/%3E%3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 29 29'%3E%3Cpath d='m10.5 14 4-8 4 8z'/%3E%3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E%3C/svg%3E")}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 29 29'%3E%3Cpath d='m10.5 14 4-8 4 8z'/%3E%3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='m10.5 14 4-8 4 8z'/%3E%3Cpath fill='%23ccc' d='m10.5 16 4 8 4-8z'/%3E%3C/svg%3E")}}.maplibregl-ctrl button.maplibregl-ctrl-terrain .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%23333' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-terrain-enabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%2333b5e5' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23aaa' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath fill='red' d='m14 5 1 1-9 9-1-1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e58978' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e54e33' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon{animation:maplibregl-spin 2s linear infinite}@media (forced-colors:active){.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23fff' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23999' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath fill='red' d='m14 5 1 1-9 9-1-1z'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e58978' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%2333b5e5' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e54e33' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E")}.maplibregl-ctrl button.maplibregl-ctrl-geolocate:disabled .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23666' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath fill='red' d='m14 5 1 1-9 9-1-1z'/%3E%3C/svg%3E")}}@keyframes maplibregl-spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}a.maplibregl-ctrl-logo{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E%3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E%3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E%3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E%3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E%3Cg style='stroke-width:1.12603545'%3E%3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;cursor:pointer;display:block;height:23px;margin:0 0 -4px -4px;overflow:hidden;width:88px}a.maplibregl-ctrl-logo.maplibregl-compact{width:14px}@media (forced-colors:active){a.maplibregl-ctrl-logo{background-color:transparent;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E%3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E%3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E%3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E%3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E%3Cg style='stroke-width:1.12603545'%3E%3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3C/g%3E%3C/svg%3E")}}@media (forced-colors:active) and (prefers-color-scheme:light){a.maplibregl-ctrl-logo{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='23' fill='none'%3E%3Cpath fill='%23000' fill-opacity='.4' fill-rule='evenodd' d='M17.408 16.796h-1.827l2.501-12.095h.198l3.324 6.533.988 2.19.988-2.19 3.258-6.533h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.929 5.644h-.098l-2.914-5.644-.757-1.71-.345 1.71zm1.958-3.42-.726 3.663a1.255 1.255 0 0 1-1.232 1.011h-1.827a1.255 1.255 0 0 1-1.229-1.509l2.501-12.095a1.255 1.255 0 0 1 1.23-1.001h.197a1.25 1.25 0 0 1 1.12.685l3.19 6.273 3.125-6.263a1.25 1.25 0 0 1 1.123-.695h.181a1.255 1.255 0 0 1 1.227.991l1.443 6.71a5 5 0 0 1 .314-.787l.009-.016a4.6 4.6 0 0 1 1.777-1.887c.782-.46 1.668-.667 2.611-.667a4.6 4.6 0 0 1 1.7.32l.306.134c.21-.16.474-.256.759-.256h1.694a1.255 1.255 0 0 1 1.212.925 1.255 1.255 0 0 1 1.212-.925h1.711c.284 0 .545.094.755.252.613-.3 1.312-.45 2.075-.45 1.356 0 2.557.445 3.482 1.4q.47.48.763 1.064V4.701a1.255 1.255 0 0 1 1.255-1.255h1.86A1.255 1.255 0 0 1 54.44 4.7v9.194h2.217c.19 0 .37.043.532.118v-4.77c0-.356.147-.678.385-.906a2.42 2.42 0 0 1-.682-1.71c0-.665.267-1.253.735-1.7a2.45 2.45 0 0 1 1.722-.674 2.43 2.43 0 0 1 1.705.675q.318.302.504.683V4.7a1.255 1.255 0 0 1 1.255-1.255h1.744A1.255 1.255 0 0 1 65.812 4.7v3.335a4.8 4.8 0 0 1 1.526-.246c.938 0 1.817.214 2.59.69a4.47 4.47 0 0 1 1.67 1.743v-.98a1.255 1.255 0 0 1 1.256-1.256h1.777c.233 0 .451.064.639.174a3.4 3.4 0 0 1 1.567-.372c.346 0 .861.02 1.285.232a1.25 1.25 0 0 1 .689 1.004 4.7 4.7 0 0 1 .853-.588c.795-.44 1.675-.647 2.61-.647 1.385 0 2.65.39 3.525 1.396.836.938 1.168 2.173 1.168 3.528q-.001.515-.056 1.051a1.255 1.255 0 0 1-.947 1.09l.408.952a1.255 1.255 0 0 1-.477 1.552c-.418.268-.92.463-1.458.612-.613.171-1.304.244-2.049.244-1.06 0-2.043-.207-2.886-.698l-.015-.008c-.798-.48-1.419-1.135-1.818-1.963l-.004-.008a5.8 5.8 0 0 1-.548-2.512q0-.429.053-.843a1.3 1.3 0 0 1-.333-.086l-.166-.004c-.223 0-.426.062-.643.228-.03.024-.142.139-.142.59v3.883a1.255 1.255 0 0 1-1.256 1.256h-1.777a1.255 1.255 0 0 1-1.256-1.256V15.69l-.032.057a4.8 4.8 0 0 1-1.86 1.833 5.04 5.04 0 0 1-2.484.634 4.5 4.5 0 0 1-1.935-.424 1.25 1.25 0 0 1-.764.258h-1.71a1.255 1.255 0 0 1-1.256-1.255V7.687a2.4 2.4 0 0 1-.428.625c.253.23.412.561.412.93v7.553a1.255 1.255 0 0 1-1.256 1.255h-1.843a1.25 1.25 0 0 1-.894-.373c-.228.23-.544.373-.894.373H51.32a1.255 1.255 0 0 1-1.256-1.255v-1.251l-.061.117a4.7 4.7 0 0 1-1.782 1.884 4.77 4.77 0 0 1-2.485.67 5.6 5.6 0 0 1-1.485-.188l.009 2.764a1.255 1.255 0 0 1-1.255 1.259h-1.729a1.255 1.255 0 0 1-1.255-1.255v-3.537a1.255 1.255 0 0 1-1.167.793h-1.679a1.25 1.25 0 0 1-.77-.263 4.5 4.5 0 0 1-1.945.429c-.885 0-1.724-.21-2.495-.632l-.017-.01a5 5 0 0 1-1.081-.836 1.255 1.255 0 0 1-1.254 1.312h-1.81a1.255 1.255 0 0 1-1.228-.99l-.782-3.625-2.044 3.939a1.25 1.25 0 0 1-1.115.676h-.098a1.25 1.25 0 0 1-1.116-.68l-2.061-3.994zM35.92 16.63l.207-.114.223-.15q.493-.356.735-.785l.061-.118.033 1.332h1.678V9.242h-1.694l-.033 1.267q-.133-.329-.526-.658l-.032-.028a3.2 3.2 0 0 0-.668-.428l-.27-.12a3.3 3.3 0 0 0-1.235-.23q-1.136-.001-1.974.493a3.36 3.36 0 0 0-1.3 1.382q-.445.89-.444 2.074 0 1.2.51 2.107a3.8 3.8 0 0 0 1.382 1.381 3.9 3.9 0 0 0 1.893.477q.795 0 1.455-.33zm-2.789-5.38q-.576.675-.575 1.762 0 1.102.559 1.794.576.675 1.645.675a2.25 2.25 0 0 0 .934-.19 2.2 2.2 0 0 0 .468-.29l.178-.161a2.2 2.2 0 0 0 .397-.561q.244-.5.244-1.15v-.115q0-.708-.296-1.267l-.043-.077a2.2 2.2 0 0 0-.633-.709l-.13-.086-.047-.028a2.1 2.1 0 0 0-1.073-.285q-1.052 0-1.629.692zm2.316 2.706c.163-.17.28-.407.28-.83v-.114c0-.292-.06-.508-.15-.68a.96.96 0 0 0-.353-.389.85.85 0 0 0-.464-.127c-.4 0-.56.114-.664.239l-.01.012c-.148.174-.275.45-.275.945 0 .506.122.801.27.99.097.11.266.224.68.224.303 0 .504-.09.687-.269zm7.545 1.705a2.6 2.6 0 0 0 .331.423q.319.33.755.548l.173.074q.65.255 1.49.255 1.02 0 1.844-.493a3.45 3.45 0 0 0 1.316-1.4q.493-.904.493-2.089 0-1.909-.988-2.913-.988-1.02-2.584-1.02-.898 0-1.575.347a3 3 0 0 0-.415.262l-.199.166a3.4 3.4 0 0 0-.64.82V9.242h-1.712v11.553h1.729l-.017-5.134zm.53-1.138q.206.29.48.5l.155.11.053.034q.51.296 1.119.297 1.07 0 1.645-.675.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.435 0-.835.16a2 2 0 0 0-.284.136 2 2 0 0 0-.363.254 2.2 2.2 0 0 0-.46.569l-.082.162a2.6 2.6 0 0 0-.213 1.072v.115q0 .707.296 1.267l.135.211zm.964-.818a1.1 1.1 0 0 0 .367.385.94.94 0 0 0 .476.118c.423 0 .59-.117.687-.23.159-.194.28-.478.28-.95 0-.53-.133-.8-.266-.952l-.021-.025c-.078-.094-.231-.221-.68-.221a1 1 0 0 0-.503.135l-.012.007a.86.86 0 0 0-.335.343c-.073.133-.132.324-.132.614v.115a1.4 1.4 0 0 0 .14.66zm15.7-6.222q.347-.346.346-.856a1.05 1.05 0 0 0-.345-.79 1.18 1.18 0 0 0-.84-.329q-.51 0-.855.33a1.05 1.05 0 0 0-.346.79q0 .51.346.855.345.346.856.346.51 0 .839-.346zm4.337 9.314.033-1.332q.191.403.59.747l.098.081a4 4 0 0 0 .316.224l.223.122a3.2 3.2 0 0 0 1.44.322 3.8 3.8 0 0 0 1.875-.477 3.5 3.5 0 0 0 1.382-1.366q.527-.89.526-2.09 0-1.184-.444-2.073a3.24 3.24 0 0 0-1.283-1.399q-.823-.51-1.942-.51a3.5 3.5 0 0 0-1.527.344l-.086.043-.165.09a3 3 0 0 0-.33.214q-.432.315-.656.707a2 2 0 0 0-.099.198l.082-1.283V4.701h-1.744v12.095zm.473-2.509a2.5 2.5 0 0 0 .566.7q.117.098.245.18l.144.08a2.1 2.1 0 0 0 .975.232q1.07 0 1.645-.675.576-.69.576-1.778 0-1.102-.576-1.777-.56-.691-1.645-.692a2.2 2.2 0 0 0-1.015.235q-.22.113-.415.282l-.15.142a2.1 2.1 0 0 0-.42.594q-.223.479-.223 1.1v.115q0 .705.293 1.26zm2.616-.293c.157-.191.28-.479.28-.967 0-.51-.13-.79-.276-.961l-.021-.026c-.082-.1-.232-.225-.67-.225a.87.87 0 0 0-.681.279l-.012.011c-.154.155-.274.38-.274.807v.115c0 .285.057.499.144.669a1.1 1.1 0 0 0 .367.405c.137.082.28.123.455.123.423 0 .59-.118.686-.23zm8.266-3.013q.345-.13.724-.14l.069-.002q.493 0 .642.099l.247-1.794q-.196-.099-.717-.099a2.3 2.3 0 0 0-.545.063 2 2 0 0 0-.411.148 2.2 2.2 0 0 0-.4.249 2.5 2.5 0 0 0-.485.499 2.7 2.7 0 0 0-.32.581l-.05.137v-1.48h-1.778v7.553h1.777v-3.884q0-.546.159-.943a1.5 1.5 0 0 1 .466-.636 2.5 2.5 0 0 1 .399-.253 2 2 0 0 1 .224-.099zm9.784 2.656.05-.922q0-1.743-.856-2.698-.838-.97-2.584-.97-1.119-.001-2.007.493a3.46 3.46 0 0 0-1.4 1.382q-.493.906-.493 2.106 0 1.07.428 1.975.428.89 1.332 1.432.906.526 2.255.526.973 0 1.668-.185l.044-.012.135-.04q.613-.184.984-.421l-.542-1.267q-.3.162-.642.274l-.297.087q-.51.131-1.3.131-.954 0-1.497-.444a1.6 1.6 0 0 1-.192-.193q-.366-.44-.512-1.234l-.004-.021zm-5.427-1.256-.003.022h3.752v-.138q-.011-.727-.288-1.118a1 1 0 0 0-.156-.176q-.46-.428-1.316-.428-.986 0-1.494.604-.379.45-.494 1.234zm-27.053 2.77V4.7h-1.86v12.095h5.333V15.15zm7.103-5.908v7.553h-1.843V9.242h1.843z'/%3E%3Cpath fill='%23fff' d='m19.63 11.151-.757-1.71-.345 1.71-1.12 5.644h-1.827L18.083 4.7h.197l3.325 6.533.988 2.19.988-2.19L26.839 4.7h.181l2.6 12.095h-1.81l-1.218-5.644-.362-1.71-.658 1.71-2.93 5.644h-.098l-2.913-5.644zm14.836 5.81q-1.02 0-1.893-.478a3.8 3.8 0 0 1-1.381-1.382q-.51-.906-.51-2.106 0-1.185.444-2.074a3.36 3.36 0 0 1 1.3-1.382q.839-.494 1.974-.494a3.3 3.3 0 0 1 1.234.231 3.3 3.3 0 0 1 .97.575q.396.33.527.659l.033-1.267h1.694v7.553H37.18l-.033-1.332q-.279.593-1.02 1.053a3.17 3.17 0 0 1-1.662.444zm.296-1.482q.938 0 1.58-.642.642-.66.642-1.711v-.115q0-.708-.296-1.267a2.2 2.2 0 0 0-.807-.872 2.1 2.1 0 0 0-1.119-.313q-1.053 0-1.629.692-.575.675-.575 1.76 0 1.103.559 1.795.577.675 1.645.675zm6.521-6.237h1.711v1.4q.906-1.597 2.83-1.597 1.596 0 2.584 1.02.988 1.005.988 2.914 0 1.185-.493 2.09a3.46 3.46 0 0 1-1.316 1.399 3.5 3.5 0 0 1-1.844.493q-.954 0-1.662-.329a2.67 2.67 0 0 1-1.086-.97l.017 5.134h-1.728zm4.048 6.22q1.07 0 1.645-.674.577-.69.576-1.762 0-1.119-.576-1.777-.558-.675-1.645-.675-.592 0-1.12.296-.51.28-.822.823-.296.527-.296 1.234v.115q0 .708.296 1.267.313.543.823.855.51.296 1.119.297z'/%3E%3Cpath fill='%23e1e3e9' d='M51.325 4.7h1.86v10.45h3.473v1.646h-5.333zm7.12 4.542h1.843v7.553h-1.843zm.905-1.415a1.16 1.16 0 0 1-.856-.346 1.17 1.17 0 0 1-.346-.856 1.05 1.05 0 0 1 .346-.79q.346-.329.856-.329.494 0 .839.33a1.05 1.05 0 0 1 .345.79 1.16 1.16 0 0 1-.345.855q-.33.346-.84.346zm7.875 9.133a3.17 3.17 0 0 1-1.662-.444q-.723-.46-1.004-1.053l-.033 1.332h-1.71V4.701h1.743v4.657l-.082 1.283q.279-.658 1.086-1.119a3.5 3.5 0 0 1 1.778-.477q1.119 0 1.942.51a3.24 3.24 0 0 1 1.283 1.4q.445.888.444 2.072 0 1.201-.526 2.09a3.5 3.5 0 0 1-1.382 1.366 3.8 3.8 0 0 1-1.876.477zm-.296-1.481q1.069 0 1.645-.675.577-.69.577-1.778 0-1.102-.577-1.776-.56-.691-1.645-.692a2.12 2.12 0 0 0-1.58.659q-.642.641-.642 1.694v.115q0 .71.296 1.267a2.4 2.4 0 0 0 .807.872 2.1 2.1 0 0 0 1.119.313zm5.927-6.237h1.777v1.481q.263-.757.856-1.217a2.14 2.14 0 0 1 1.349-.46q.527 0 .724.098l-.247 1.794q-.149-.099-.642-.099-.774 0-1.416.494-.626.493-.626 1.58v3.883h-1.777V9.242zm9.534 7.718q-1.35 0-2.255-.526-.904-.543-1.332-1.432a4.6 4.6 0 0 1-.428-1.975q0-1.2.493-2.106a3.46 3.46 0 0 1 1.4-1.382q.889-.495 2.007-.494 1.744 0 2.584.97.855.956.856 2.7 0 .444-.05.92h-5.43q.18 1.005.708 1.45.542.443 1.497.443.79 0 1.3-.131a4 4 0 0 0 .938-.362l.542 1.267q-.411.263-1.119.46-.708.198-1.711.197zm1.596-4.558q.016-1.02-.444-1.432-.46-.428-1.316-.428-1.728 0-1.991 1.86z'/%3E%3Cpath d='M5.074 15.948a.484.657 0 0 0-.486.659v1.84a.484.657 0 0 0 .486.659h4.101a.484.657 0 0 0 .486-.659v-1.84a.484.657 0 0 0-.486-.659zm3.56 1.16H5.617v.838h3.017z' style='fill:%23fff;fill-rule:evenodd;stroke-width:1.03600001'/%3E%3Cg style='stroke-width:1.12603545'%3E%3Cpath d='M-9.408-1.416c-3.833-.025-7.056 2.912-7.08 6.615-.02 3.08 1.653 4.832 3.107 6.268.903.892 1.721 1.74 2.32 2.902l-.525-.004c-.543-.003-.992.304-1.24.639a1.87 1.87 0 0 0-.362 1.121l-.011 1.877c-.003.402.104.787.347 1.125.244.338.688.653 1.23.656l4.142.028c.542.003.99-.306 1.238-.641a1.87 1.87 0 0 0 .363-1.121l.012-1.875a1.87 1.87 0 0 0-.348-1.127c-.243-.338-.688-.653-1.23-.656l-.518-.004c.597-1.145 1.425-1.983 2.348-2.87 1.473-1.414 3.18-3.149 3.2-6.226-.016-3.59-2.923-6.684-6.993-6.707m-.006 1.1v.002c3.274.02 5.92 2.532 5.9 5.6-.017 2.706-1.39 4.026-2.863 5.44-1.034.994-2.118 2.033-2.814 3.633-.018.041-.052.055-.075.065q-.013.004-.02.01a.34.34 0 0 1-.226.084.34.34 0 0 1-.224-.086l-.092-.077c-.699-1.615-1.768-2.669-2.781-3.67-1.454-1.435-2.797-2.762-2.78-5.478.02-3.067 2.7-5.545 5.975-5.523m-.02 2.826c-1.62-.01-2.944 1.315-2.955 2.96-.01 1.646 1.295 2.988 2.916 2.999h.002c1.621.01 2.943-1.316 2.953-2.961.011-1.646-1.294-2.988-2.916-2.998m-.005 1.1c1.017.006 1.829.83 1.822 1.89s-.83 1.874-1.848 1.867c-1.018-.006-1.829-.83-1.822-1.89s.83-1.874 1.848-1.868m-2.155 11.857 4.14.025c.271.002.49.305.487.676l-.013 1.875c-.003.37-.224.67-.495.668l-4.14-.025c-.27-.002-.487-.306-.485-.676l.012-1.875c.003-.37.224-.67.494-.668' style='color:%23000;font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:%23000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:evenodd;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:%23000;solid-opacity:1;vector-effect:none;fill:%23000;fill-opacity:.4;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-9.415-.316C-12.69-.338-15.37 2.14-15.39 5.207c-.017 2.716 1.326 4.041 2.78 5.477 1.013 1 2.081 2.055 2.78 3.67l.092.076a.34.34 0 0 0 .225.086.34.34 0 0 0 .227-.083l.019-.01c.022-.009.057-.024.074-.064.697-1.6 1.78-2.64 2.814-3.634 1.473-1.414 2.847-2.733 2.864-5.44.02-3.067-2.627-5.58-5.901-5.601m-.057 8.784c1.621.011 2.944-1.315 2.955-2.96.01-1.646-1.295-2.988-2.916-2.999-1.622-.01-2.945 1.315-2.955 2.96s1.295 2.989 2.916 3' style='clip-rule:evenodd;fill:%23e1e3e9;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3Cpath d='M-11.594 15.465c-.27-.002-.492.297-.494.668l-.012 1.876c-.003.371.214.673.485.675l4.14.027c.271.002.492-.298.495-.668l.012-1.877c.003-.37-.215-.672-.485-.674z' style='clip-rule:evenodd;fill:%23fff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.47727823;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:.4' transform='translate(15.553 2.85)scale(.88807)'/%3E%3C/g%3E%3C/svg%3E")}}.maplibregl-ctrl.maplibregl-ctrl-attrib{background-color:hsla(0,0%,100%,.5);margin:0;padding:0 5px}@media screen{.maplibregl-ctrl-attrib.maplibregl-compact{background-color:#fff;border-radius:12px;box-sizing:content-box;color:#000;margin:10px;min-height:20px;padding:2px 24px 2px 0;position:relative}.maplibregl-ctrl-attrib.maplibregl-compact-show{padding:2px 28px 2px 8px;visibility:visible}.maplibregl-ctrl-bottom-left>.maplibregl-ctrl-attrib.maplibregl-compact-show,.maplibregl-ctrl-top-left>.maplibregl-ctrl-attrib.maplibregl-compact-show{border-radius:12px;padding:2px 8px 2px 28px}.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner{display:none}.maplibregl-ctrl-attrib-button{background-color:hsla(0,0%,100%,.5);background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E");border:0;border-radius:12px;box-sizing:border-box;cursor:pointer;display:none;height:24px;outline:none;position:absolute;right:0;top:0;width:24px}.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button{-webkit-appearance:none;-moz-appearance:none;appearance:none;list-style:none}.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button::-webkit-details-marker{display:none}.maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib-button,.maplibregl-ctrl-top-left .maplibregl-ctrl-attrib-button{left:0}.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button,.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block}.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button{background-color:rgb(0 0 0/5%)}.maplibregl-ctrl-bottom-right>.maplibregl-ctrl-attrib.maplibregl-compact:after{bottom:0;right:0}.maplibregl-ctrl-top-right>.maplibregl-ctrl-attrib.maplibregl-compact:after{right:0;top:0}.maplibregl-ctrl-top-left>.maplibregl-ctrl-attrib.maplibregl-compact:after{left:0;top:0}.maplibregl-ctrl-bottom-left>.maplibregl-ctrl-attrib.maplibregl-compact:after{bottom:0;left:0}}@media screen and (forced-colors:active){.maplibregl-ctrl-attrib.maplibregl-compact:after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%23fff' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E")}}@media screen and (forced-colors:active) and (prefers-color-scheme:light){.maplibregl-ctrl-attrib.maplibregl-compact:after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E")}}.maplibregl-ctrl-attrib a{color:rgba(0,0,0,.75);text-decoration:none}.maplibregl-ctrl-attrib a:hover{color:inherit;text-decoration:underline}.maplibregl-attrib-empty{display:none}.maplibregl-ctrl-scale{background-color:hsla(0,0%,100%,.75);border:2px solid #333;border-top:#333;box-sizing:border-box;color:#333;font-size:10px;padding:0 5px}.maplibregl-popup{display:flex;left:0;pointer-events:none;position:absolute;top:0;will-change:transform}.maplibregl-popup-anchor-top,.maplibregl-popup-anchor-top-left,.maplibregl-popup-anchor-top-right{flex-direction:column}.maplibregl-popup-anchor-bottom,.maplibregl-popup-anchor-bottom-left,.maplibregl-popup-anchor-bottom-right{flex-direction:column-reverse}.maplibregl-popup-anchor-left{flex-direction:row}.maplibregl-popup-anchor-right{flex-direction:row-reverse}.maplibregl-popup-tip{border:10px solid transparent;height:0;width:0;z-index:1}.maplibregl-popup-anchor-top .maplibregl-popup-tip{align-self:center;border-bottom-color:#fff;border-top:none}.maplibregl-popup-anchor-top-left .maplibregl-popup-tip{align-self:flex-start;border-bottom-color:#fff;border-left:none;border-top:none}.maplibregl-popup-anchor-top-right .maplibregl-popup-tip{align-self:flex-end;border-bottom-color:#fff;border-right:none;border-top:none}.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{align-self:center;border-bottom:none;border-top-color:#fff}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip{align-self:flex-start;border-bottom:none;border-left:none;border-top-color:#fff}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{align-self:flex-end;border-bottom:none;border-right:none;border-top-color:#fff}.maplibregl-popup-anchor-left .maplibregl-popup-tip{align-self:center;border-left:none;border-right-color:#fff}.maplibregl-popup-anchor-right .maplibregl-popup-tip{align-self:center;border-left-color:#fff;border-right:none}.maplibregl-popup-close-button{background-color:transparent;border:0;border-radius:0 3px 0 0;cursor:pointer;position:absolute;right:0;top:0}.maplibregl-popup-close-button:hover{background-color:rgb(0 0 0/5%)}.maplibregl-popup-content{background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:15px 10px;pointer-events:auto;position:relative}.maplibregl-popup-anchor-top-left .maplibregl-popup-content{border-top-left-radius:0}.maplibregl-popup-anchor-top-right .maplibregl-popup-content{border-top-right-radius:0}.maplibregl-popup-anchor-bottom-left .maplibregl-popup-content{border-bottom-left-radius:0}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-content{border-bottom-right-radius:0}.maplibregl-popup-track-pointer{display:none}.maplibregl-popup-track-pointer *{pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.maplibregl-map:hover .maplibregl-popup-track-pointer{display:flex}.maplibregl-map:active .maplibregl-popup-track-pointer{display:none}.maplibregl-marker{left:0;position:absolute;top:0;transition:opacity .2s;will-change:transform}.maplibregl-user-location-dot,.maplibregl-user-location-dot:before{background-color:#1da1f2;border-radius:50%;height:15px;width:15px}.maplibregl-user-location-dot:before{animation:maplibregl-user-location-dot-pulse 2s infinite;content:"";position:absolute}.maplibregl-user-location-dot:after{border:2px solid #fff;border-radius:50%;box-shadow:0 0 3px rgba(0,0,0,.35);box-sizing:border-box;content:"";height:19px;left:-2px;position:absolute;top:-2px;width:19px}@keyframes maplibregl-user-location-dot-pulse{0%{opacity:1;transform:scale(1)}70%{opacity:0;transform:scale(3)}to{opacity:0;transform:scale(1)}}.maplibregl-user-location-dot-stale{background-color:#aaa}.maplibregl-user-location-dot-stale:after{display:none}.maplibregl-user-location-accuracy-circle{background-color:#1da1f233;border-radius:100%;height:1px;width:1px}.maplibregl-crosshair,.maplibregl-crosshair .maplibregl-interactive,.maplibregl-crosshair .maplibregl-interactive:active{cursor:crosshair}.maplibregl-boxzoom{background:#fff;border:2px dotted #202020;height:0;left:0;opacity:.5;position:absolute;top:0;width:0}.maplibregl-cooperative-gesture-screen{align-items:center;background:rgba(0,0,0,.4);color:#fff;display:flex;font-size:1.4em;inset:0;justify-content:center;line-height:1.2;opacity:0;padding:1rem;pointer-events:none;position:absolute;transition:opacity 1s ease 1s;z-index:99999}.maplibregl-cooperative-gesture-screen.maplibregl-show{opacity:1;transition:opacity .05s}.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message{display:none}@media (hover:none),(width <= 480px){.maplibregl-cooperative-gesture-screen .maplibregl-desktop-message{display:none}.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message{display:block}}.maplibregl-pseudo-fullscreen{height:100%!important;left:0!important;position:fixed!important;top:0!important;width:100%!important;z-index:99999}
@@ -1259,7 +1247,6 @@ body.sh-open #svc{z-index:6}
 <div class="bar" style="padding-top:0;padding-bottom:100px"><button id="gmgo" class="pri" disabled>この地点の通過時刻表を見る</button><span id="gmdist" class="mute"></span></div></div>
 <section id="hb" class="hide"><div class="hbbar"><select id="hbStation" aria-label="駅選択"></select><span id="hbClock"></span><span id="hbDia"></span></div><div id="hbboards"></div><div class="hbnote">LED部分をタップすると、その面だけ全画面表示できます。</div></section>
 <div id="ledfs" role="dialog" aria-modal="true" aria-label="LED全画面表示"><canvas id="ledfscanvas"></canvas><div class="fslabel" id="ledfslabel"></div><button type="button" class="fsclose" id="ledfsclose">閉じる ✕</button></div>
-<div id="stpop" class="hide" role="dialog" aria-label="駅の情報"></div>
 <section id="adm" class="hide"></section>
 <section id="ov" class="hide"></section>
 <main class="hide" id="mn"><div class="wrap"><svg id="map" role="img" aria-label="路線図"><g id="base"></g><g id="stp" style="pointer-events:none"></g><g id="trains"></g></svg></div></main>
@@ -1658,6 +1645,7 @@ function renderSheet(){
     <h3>7. 発車標について</h3><p>行先などのドットは実物の発車標を調べた資料から抽出したものだけを使い、資料のない行先は回送表示に置き換えています（1行板のお礼文面だけ生成）。唐津・筑肥線の盤面構成など、資料で確認できていない部分は解釈で表示しています。</p>
     <h3>8. 禁止事項</h3><p>ほかの利用者の迷惑になる行為、アカウントの不正利用、アプリの仕組みを壊す行為はやめてください。</p>
     <h3>9. 免責</h3><p>このアプリの情報を使って生じた損害について、作者は責任を負いません。この規約は、必要に応じて変更することがあります。</p></div>`;return}
+  if(sh.type==='stfac'){renderStFacSheet();return}
   if(sh.type==='account'){renderAccount();return}
   if(sh.type==='cfg'){renderCfg();return}
   if(sh.type==='inf'){renderInf();return}
@@ -1726,7 +1714,7 @@ async function calSaveDia(val){ // カレンダーから日付指定を保存す
   if(adm)adm.draft.dateDias=clone(data.dateDias||{}); // 管理者画面の下書きにも入れる(あとで管理者画面を保存しても戻らないように)
   calMsg=`保存しました（${date}：${val?val+'ダイヤ':'指定を解除'}）`;
   if(M.cfg){ // 設定が読み込めているときは、その場で反映する(画面を読み直さない)
-    M.cfg.dateDias=clone(data.dateDias||{});
+    M.cfg.dateDias=clone(data.dateDias||{});M.cfg.stationFacilities=clone(data.stationFacilities||{});
     if(M.cfgRaw){if(data.dateDias)M.cfgRaw.dateDias=clone(data.dateDias);else delete M.cfgRaw.dateDias}
     applyDate();refresh();lastHtml=null;draw();renderCal();return}
   // 設定がまだないときは、管理者画面の保存と同じく読み直して反映する
@@ -1768,128 +1756,259 @@ $('#map').addEventListener('pointerup',e=>{if(!pd)return;const mv=Math.hypot(e.c
   if(g){const ids=g.dataset.ids.split(',').map(Number);
     if(trPop&&trPop.ids.join()===ids.join()){closeTrPop();selIds=new Set();lastHtml=null;draw();return} // 同じ列車をもう一度タップで閉じる
     selIds=new Set([ids[0]]);lastHtml=null;openTrPop(ids);draw();return} // まずポップアップ(種別・列番・行先・編成・運用)。時刻表はマークから
-  const q=t&&t.closest('[data-st]');if(q){selIds=new Set();lastHtml=null;openStPop(+q.dataset.st,q);draw();return}}); // 駅タップで駅から吹き出し(時刻表/発車標へ)。駅と駅のあいだをタップしても何も起きない
+  const q=t&&t.closest('[data-st]');if(q){selIds=new Set();lastHtml=null;openStPop(+q.dataset.st);draw();return}}); // 駅タップで駅詳細シート(下から出てスクロール。時刻表/発車標へ)。駅と駅のあいだをタップしても何も起きない
 // ---- 在線位置の列車ポップアップ ----
 // 列車をタップすると、まず種別・列番・行先・編成・運用を吹き出しで出す。
 // 時刻表マークを押すと、従来の列車時刻表シートが開く(重なった列車はシートのタブで切り替え)。
 // 閉じ方: 同じ列車の再タップ、外側タップ、×、スクロール、Esc、画面・ダイヤ・日付の切り替え、列車が消えたとき。
 
-// ---- 駅の吹き出し（在線位置の駅タップ。駅の丸からしっぽ付きで出る） ----
-let stPop=null,stPopAnchor=null; // タップした駅index(M.st)と、その駅の丸要素
+// ---- 駅詳細シート（在線位置の駅タップ。下から出てスクロールできる） ----
 function hbPhysIdx(i){ // M.st index -> 物理駅index(発車標の駅番号。中洲川端は統合)
   const cn=M.st.map((e,j)=>e.core!=null?e.core:j),order=[];
   for(let j=0;j<M.st.length;j++)if(!order.includes(cn[j]))order.push(cn[j]);
   return order.indexOf(cn[i])}
-function placeStPop(){ // 駅の丸の上に出し、画面内に収まるよう寄せる(上が狭ければ下に出す)
-  if(stPop==null)return;
-  const el=$('#stpop'),w=el.offsetWidth,h=el.offsetHeight,vw=innerWidth,vh=innerHeight;
-  const r=stPopAnchor?stPopAnchor.getBoundingClientRect():null;
-  const cx=r?r.left+r.width/2:vw/2;
-  const left=Math.max(8,Math.min(cx-w/2,vw-w-8));
-  let top=r?r.top-h-12:vh-h-160,below=false;
-  if(r&&top<8){top=r.bottom+12;below=true}
-  top=Math.max(8,Math.min(top,vh-h-8));
-  el.style.left=left+'px';el.style.top=top+'px';
-  el.classList.toggle('below',below);
-  el.style.setProperty('--cx',Math.max(18,Math.min(cx-left,w-18))+'px')}
-// ---- 駅設備位置（2026-12-24追加、第55回で公式図の実測値に更新） ----
+function closeStPop(){if(typeof sh!=='undefined'&&sh&&sh.type==='stfac')closeSheet()}
+// ---- 駅設備位置（2026-12-24追加、第55回で公式図の実測値、第56回で
+// 公式乗降位置案内と照合、第58回で島式/対向式を一つの図に統合） ----
 // 階段・エレベーター・エスカレーターが6両編成の何号車付近にあるか。
 // 1号車は姪浜側（筑肥線では西唐津側）、6号車は福岡空港・貝塚側
 // （筑肥線では姪浜側）。m=設備位置 [['st'|'ev'|'esc', 号車座標], ...]
 // （小数可。2.5は2〜3号車間、0.2は1号車より外側端）。
 // 上下線で位置が違う駅は mDown（下り）/mUp（上り）を持ち、そちらを優先。
+// pf=ホーム形式 'island'(島式) / 'side'(対向式) / 'single'(単式1面1線)。
+// 形式は各駅の駅構造の資料（Wikipedia各駅記事等）で確認した。
+// 対向式: 室見・藤崎・大濠公園・下山門・糸島高校前・大入・浜崎。
+// 単式: 美咲が丘・一貴山・虹ノ松原・和多田・西唐津。それ以外は島式
+// （姪浜・中洲川端・筑前前原・唐津は島式2面4線）。
 // 筑肥線は下り=唐津方面（西行）、上り=姪浜方面（東行）。
-// n=注記。位置は公式PDF joho_data02.pdf の駅設備案内図（p206-239）の
-// アイコン中心座標を号車座標に換算し、東行・西行両図で照合した値
-// （抽出メモ workspace/proactivity/2026-12-24-station-facility/consensus.md）。
-// 筑前深江以西は公式図がないため定性情報・未確認のまま。直すときはこの表だけ直す。
+// n=注記。地下鉄19駅の位置は公式「乗降位置案内」(2024年5月版)の号車、
+// 筑肥線7駅は公式PDF joho_data02.pdf 駅設備案内図の実測値。
+// 筑前深江以西は公式図がないため定性情報・未確認のまま。
+// 管理者画面で変えた駅は config の stationFacilities がこの表より優先。
 const ST_FAC={
- '姪浜':{m:[['ev',1],['st',2],['st',4]],n:['エレベーターは1・2番用と3・4番用あり','エスカレーターは公式の乗降位置案内・車内表示図とも表示なし']},
- '室見':{mDown:[['st',2],['ev',4],['esc',5],['st',5]],mUp:[['ev',2],['st',2],['esc',5],['st',5]],n:['エレベーターの号車位置は方向で異なります']},
- '藤崎':{m:[['st',2],['ev',3],['esc',4],['st',4]]},
- '西新':{m:[['esc',3],['st',3],['ev',4],['st',5]]},
- '唐人町':{m:[['esc',3],['st',3],['ev',4],['esc',5],['st',5]],n:['新改札用の階段は姪浜方端付近（公式図に表示なし）']},
- '大濠公園':{m:[['esc',2],['st',2],['ev',3],['st',5]]},
- '赤坂':{m:[['esc',2],['st',2],['ev',4],['st',5]]},
- '天神':{m:[['esc',1],['ev',2],['esc',2],['st',2],['esc',4],['st',4],['ev',6],['esc',6],['st',6]],n:['西改札口は1号車付近、中央改札口は4号車付近、東改札口は6号車付近']},
- '中洲川端':{m:[['esc',1],['st',1],['esc',2],['st',2],['esc',4],['st',4],['ev',6],['esc',6],['st',6]],n:['空港線ホーム基準。中洲改札口は1号車付近、川端改札口は6号車付近','箱崎線ホームはエスカレーター・階段1号車付近、階段3・5号車付近、エレベーター・エスカレーター・階段6号車付近']},
- '祇園':{m:[['esc',3],['st',3],['ev',4],['st',5]]},
- '博多':{m:[['ev',1],['esc',1],['st',1],['esc',2],['st',2],['esc',3],['ev',6],['esc',6],['st',6]],n:['博多改札口は1号車付近、中央改札口は3号車付近、筑紫改札口は6号車付近','七隈線のりかえ通路は1号車側']},
- '東比恵':{m:[['st',2],['ev',4],['esc',5]]},
- '福岡空港':{m:[['esc',2],['st',2],['ev',5],['st',5],['esc',6]],n:['2026-12-23供用の新エレベーターの位置は未確認']},
- '呉服町':{m:[['esc',2],['st',2],['ev',3],['st',5]],n:['出口はホーム中央部付近']},
- '千代県庁口':{m:[['esc',2],['st',2],['ev',4],['st',5]],n:['非常階段は貝塚方端（通常立入禁止）']},
- '馬出九大病院前':{m:[['esc',2],['st',2],['ev',3],['st',5]]},
- '箱崎宮前':{m:[['esc',3],['st',3],['ev',4],['st',5]]},
- '箱崎九大前':{m:[['esc',2],['st',2],['ev',4],['st',5]]},
- '貝塚':{m:[['ev',6.4]],n:['エレベーター・改札口は6号車より先（端）','階段・エスカレーターは公式の乗降位置案内に表示なし']},
- '下山門':{mDown:[['st',5],['ev',5.8]],mUp:[['st',4.3],['ev',4.7]],n:['エスカレーターは公式図に表示なし']},
- '今宿':{m:[['st',0.2],['ev',2.2],['st',3.5]],n:['階段は1号車より西側端にもあり','エスカレーターは公式図に表示なし']},
- '九大学研都市':{m:[['st',2],['ev',3.8],['st',5]],n:['エスカレーターは公式図に表示なし']},
- '周船寺':{m:[['st',0.2],['ev',3.2],['st',4.8]],n:['階段は1号車より西側端にもあり','エスカレーターは公式図に表示なし']},
- '波多江':{m:[['st',2.5],['ev',3.2],['st',4.2]],n:['エスカレーターは公式図に表示なし']},
- '糸島高校前':{m:[['ev',2.5],['st',3.5]],n:['公式図では階段・エレベーター各1か所','エスカレーターは公式図に表示なし']},
- '筑前前原':{mDown:[['esc',3.2],['ev',4.8],['st',5.8]],mUp:[['st',1.2],['ev',2.2],['esc',3.8]],n:['下り・上りで別ホームのため設備位置が異なります']},
- '美咲が丘':{n:['階段あり（位置未確認）','エレベーター・エスカレーターなし']},
- '加布里':{n:['跨線橋の階段あり（位置未確認）','エレベーター・エスカレーターなし']},
- '一貴山':{n:['出入口の形態・位置は未確認']},
- '筑前深江':{n:['階段・エレベーターあり（位置未確認）','エスカレーターは未確認']},
- '大入':{n:['スロープ・跨線橋の階段あり（位置未確認）','エレベーター・エスカレーターなし']},
- '福吉':{n:['階段のみ（位置未確認）','エレベーター・エスカレーターなし']},
- '鹿家':{n:['跨線橋の階段のみ（位置未確認）','エレベーター・エスカレーターなし']},
- '浜崎':{n:['自由通路の階段・エレベーターあり（位置未確認）','エスカレーターは未確認']},
- '虹ノ松原':{n:['スロープあり（位置未確認）','エレベーター・エスカレーターなし']},
- '東唐津':{n:['階段・エレベーターあり（位置未確認）','エスカレーターは未確認']},
- '和多田':{n:['階段あり（位置未確認）','エレベーター・エスカレーターなしとみられる']},
- '唐津':{n:['階段2か所とエレベーターは各ホーム中央部付近','エスカレーターなし']},
- '西唐津':{n:['出入口の位置は未確認','エレベーター・エスカレーターは未確認']}
+ '姪浜':{pf:'island',m:[['ev',1],['st',2],['st',4]],n:['島式ホーム2面4線。内側2・3番線は当駅発着、外側1・4番線は直通列車','エレベーターは1・2番用と3・4番用あり','エスカレーターは公式の乗降位置案内・車内表示図とも表示なし']},
+ '室見':{pf:'side',mDown:[['st',2],['ev',4],['esc',5],['st',5]],mUp:[['ev',2],['st',2],['esc',5],['st',5]],n:['エレベーターの号車位置は方向で異なります']},
+ '藤崎':{pf:'side',m:[['st',2],['ev',3],['esc',4],['st',4]]},
+ '西新':{pf:'island',m:[['esc',3],['st',3],['ev',4],['st',5]]},
+ '唐人町':{pf:'island',m:[['esc',3],['st',3],['ev',4],['esc',5],['st',5]],n:['新改札用の階段は姪浜方端付近（公式図に表示なし）']},
+ '大濠公園':{pf:'side',m:[['esc',2],['st',2],['ev',3],['st',5]]},
+ '赤坂':{pf:'island',m:[['esc',2],['st',2],['ev',4],['st',5]]},
+ '天神':{pf:'island',m:[['esc',1],['ev',2],['esc',2],['st',2],['esc',4],['st',4],['ev',6],['esc',6],['st',6]],n:['西改札口は1号車付近、中央改札口は4号車付近、東改札口は6号車付近']},
+ '中洲川端':{sections:[
+   {line:'空港線',pf:'island',m:[['esc',1],['st',1],['esc',2],['st',2],['esc',4],['st',4],['ev',6],['esc',6],['st',6]],n:['地下3階の島式ホーム（3・4番のりば）','中洲改札口は1号車付近、川端改札口は6号車付近']},
+   {line:'箱崎線',pf:'island',m:[['esc',1],['st',1],['st',3],['st',5],['ev',6],['esc',6],['st',6]],n:['地下2階の島式ホーム（1・2番のりば）']}]},
+ '祇園':{pf:'island',m:[['esc',3],['st',3],['ev',4],['st',5]]},
+ '博多':{pf:'island',m:[['ev',1],['esc',1],['st',1],['esc',2],['st',2],['esc',3],['ev',6],['esc',6],['st',6]],n:['博多改札口は1号車付近、中央改札口は3号車付近、筑紫改札口は6号車付近','七隈線のりかえ通路は1号車側']},
+ '東比恵':{pf:'island',m:[['st',2],['ev',4],['esc',5]]},
+ '福岡空港':{pf:'island',m:[['esc',2],['st',2],['ev',5],['st',5],['esc',6]],n:['2026-12-23供用の新エレベーターの位置は未確認']},
+ '呉服町':{pf:'island',m:[['esc',2],['st',2],['ev',3],['st',5]]},
+ '千代県庁口':{pf:'island',m:[['esc',2],['st',2],['ev',4],['st',5]],n:['非常階段は貝塚方端（通常立入禁止）']},
+ '馬出九大病院前':{pf:'island',m:[['esc',2],['st',2],['ev',3],['st',5]]},
+ '箱崎宮前':{pf:'island',m:[['esc',3],['st',3],['ev',4],['st',5]]},
+ '箱崎九大前':{pf:'island',m:[['esc',2],['st',2],['ev',4],['st',5]]},
+ '貝塚':{pf:'island',m:[['ev',6.4]],n:['エレベーター・改札口は6号車より先（端）','階段・エスカレーターは公式の乗降位置案内に表示なし']},
+ '下山門':{pf:'side',mDown:[['st',5],['ev',5.8]],mUp:[['st',4.3],['ev',4.7]],n:['エスカレーターは公式図に表示なし']},
+ '今宿':{pf:'island',m:[['st',0.2],['ev',2.2],['st',3.5]],n:['階段は1号車より西側端にもあり','エスカレーターは公式図に表示なし']},
+ '九大学研都市':{pf:'island',m:[['st',2],['ev',3.8],['st',5]],n:['エスカレーターは公式図に表示なし']},
+ '周船寺':{pf:'island',m:[['st',0.2],['ev',3.2],['st',4.8]],n:['階段は1号車より西側端にもあり','エスカレーターは公式図に表示なし']},
+ '波多江':{pf:'island',m:[['st',2.5],['ev',3.2],['st',4.2]],n:['エスカレーターは公式図に表示なし']},
+ '糸島高校前':{pf:'side',m:[['ev',2.5],['st',3.5]],n:['公式図では階段・エレベーター各1か所','エスカレーターは公式図に表示なし']},
+ '筑前前原':{pf:'island',mDown:[['esc',3.2],['ev',4.8],['st',5.8]],mUp:[['st',1.2],['ev',2.2],['esc',3.8]],n:['島式ホーム2面4線。下り・上りで別ホームのため設備位置が異なります']},
+ '美咲が丘':{pf:'single',n:['階段あり（位置未確認）','エレベーター・エスカレーターなし']},
+ '加布里':{pf:'island',n:['跨線橋の階段あり（位置未確認）','エレベーター・エスカレーターなし']},
+ '一貴山':{pf:'single',n:['出入口の形態・位置は未確認']},
+ '筑前深江':{pf:'island',n:['階段・エレベーターあり（位置未確認）','エスカレーターは未確認']},
+ '大入':{pf:'side',n:['スロープ・跨線橋の階段あり（位置未確認）','エレベーター・エスカレーターなし','通常は上下とも1番線を使用']},
+ '福吉':{pf:'island',n:['階段のみ（位置未確認）','エレベーター・エスカレーターなし']},
+ '鹿家':{pf:'island',n:['跨線橋の階段のみ（位置未確認）','エレベーター・エスカレーターなし']},
+ '浜崎':{pf:'side',n:['自由通路の階段・エレベーターあり（位置未確認）','エスカレーターは未確認']},
+ '虹ノ松原':{pf:'single',n:['スロープあり（位置未確認）','エレベーター・エスカレーターなし']},
+ '東唐津':{pf:'island',n:['階段・エレベーターあり（位置未確認）','エスカレーターは未確認']},
+ '和多田':{pf:'single',n:['階段あり（位置未確認）','エレベーター・エスカレーターなしとみられる']},
+ '唐津':{pf:'island',n:['島式ホーム2面4線。階段2か所とエレベーターは各ホーム中央部付近','エスカレーターなし']},
+ '西唐津':{pf:'single',n:['出入口の位置は未確認','エレベーター・エスカレーターは未確認']}
 };
-const FAC_LABEL={st:'階',ev:'EV',esc:'ESC'};
+const FAC_LABEL={st:'階段',ev:'EV',esc:'ESC'};
+const FAC_PF_LABEL={island:'島式ホーム',side:'対向式ホーム',single:'単式ホーム（1面1線）'};
+// 設備の記号（自前SVG描画。公式ピクトグラム素材の複製ではない）。
+// 階段=段々、エスカレーター=斜めの帯＋手すり＋矢印、EV=箱＋上下矢印。
+const FAC_ICON={
+ st:'<svg viewBox="0 0 16 16" role="img" aria-label="階段"><path d="M1.5 14.5h3.5v-3.5h3.5V7.5H12V4h2.5" fill="none" stroke="#222" stroke-width="1.9" stroke-linejoin="round"/></svg>',
+ esc:'<svg viewBox="0 0 16 16" role="img" aria-label="エスカレーター"><path d="M1.5 14 10.5 5" fill="none" stroke="#222" stroke-width="2.4"/><path d="M2.5 9.5 11.5 1.8" fill="none" stroke="#222" stroke-width="1.4"/><path d="M8.8 1.6h3v3" fill="none" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11.5h2.5v3H12z" fill="#222"/></svg>',
+ ev:'<svg viewBox="0 0 16 16" role="img" aria-label="エレベーター"><rect x="3" y="1.5" width="10" height="13" fill="none" stroke="#222" stroke-width="1.7"/><path d="M6 11.5v-6M4.3 7.2 6 5.5l1.7 1.7M10 4.5v6M8.3 8.8 10 10.5l1.7-1.7" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+// ---- stationFacilities（config。管理者画面で編集、line_settingsに保存） ----
+// 形: { 駅名: {pf,m,mDown,mUp,n} または {sections:[{line,pf,m,mDown,mUp,n}]} }
+// 未設定の駅は ST_FAC の既定値を使う。設定ファイルよりDB側設定が優先される
+// 既存の優先順位はそのまま（openLineがline_settingsを先に読む）。
+function facNormMarks(a){
+  if(!Array.isArray(a))return undefined;
+  const out=[];
+  for(const x of a.slice(0,60)){
+    if(!Array.isArray(x)||!['st','ev','esc'].includes(x[0]))continue;
+    const c=+x[1];if(!isFinite(c)||c<0||c>7)continue;
+    out.push([x[0],Math.round(c*10)/10])}
+  return out}
+function facNormSec(o){
+  if(!o||typeof o!=='object'||Array.isArray(o))return null;
+  const s={};
+  if(typeof o.line==='string'&&o.line.trim())s.line=o.line.trim().slice(0,30);
+  if(['island','side','single'].includes(o.pf))s.pf=o.pf;
+  for(const k of['m','mDown','mUp']){const v=facNormMarks(o[k]);if(v&&v.length)s[k]=v}
+  if(Array.isArray(o.n)){const n=o.n.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,200)).slice(0,10);if(n.length)s.n=n}
+  return s}
+function facNormObj(o){ // config/admFix/admClean 共通の正規化
+  const out={};
+  if(!o||typeof o!=='object'||Array.isArray(o))return out;
+  for(const [name,v] of Object.entries(o).slice(0,100)){
+    if(!name||name.length>30||!v||typeof v!=='object'||Array.isArray(v))continue;
+    if(Array.isArray(v.sections)){
+      const secs=v.sections.slice(0,4).map(facNormSec).filter(Boolean);
+      if(secs.length){out[name]={sections:secs};continue}}
+    const s=facNormSec(v);if(s)out[name]=s}
+  return out}
+function facSections(data){ // 駅データ -> [{line,pf,m,mDown,mUp,n}, ...]
+  if(data&&Array.isArray(data.sections)&&data.sections.length)return data.sections;
+  return [data||{}]}
+function facEffective(name){ // 管理者画面の設定があればそれ、なければ既定値
+  const ov=M&&M.cfg&&M.cfg.stationFacilities&&M.cfg.stationFacilities[name];
+  return ov||ST_FAC[name]||{n:['設備位置は未確認']}}
+function facLines(name,i){ // 駅の路線名（路線変更駅は両路線）
+  if(name==='中洲川端')return['空港線','箱崎線'];
+  if(name==='姪浜')return['空港線','筑肥線'];
+  if(name==='唐津')return['筑肥線','唐津線'];
+  if(name==='西唐津')return['唐津線'];
+  return[i<=6?'箱崎線':i<=19?'空港線':'筑肥線']}
+function facDirs(name,line,i){ // [下りラベル, 上りラベル]
+  if(name==='中洲川端'&&line==='箱崎線')return['下り 貝塚方面','上り 姪浜方面'];
+  if(name==='中洲川端')return['下り 福岡空港方面','上り 姪浜方面'];
+  if(name==='姪浜')return['下り 福岡空港・貝塚／唐津・西唐津方面','上り 当駅止まり（福岡空港・唐津方面から）'];
+  if(name==='唐津')return['下り 西唐津方面','上り 姪浜・福岡空港方面'];
+  if(name==='西唐津')return['下り 当駅止まり（唐津方面から）','上り 唐津・姪浜方面'];
+  if(i<=6)return['下り 貝塚方面','上り 姪浜方面'];
+  if(i<=19)return['下り 福岡空港・貝塚方面','上り 姪浜・唐津方面'];
+  return['下り 唐津・西唐津方面','上り 姪浜・福岡空港方面']}
+// ---- 図の描画（駅ごとに一つの図。横軸は号車座標0〜7で、
+// 上下線の車両は同じ横位置に停車させ、設備記号と号車を合わせる） ----
+const facX=c=>Math.max(2,Math.min(98,c/7*100));
+function facIcons(marks,topPct){
+  const byCar={};(marks||[]).forEach(([t,c])=>{(byCar[c]=byCar[c]||[]).push(t)});
+  let h='';for(const c in byCar){
+    h+='<span class="sp-fac-ico" style="left:'+facX(+c)+'%;top:'+topPct+'%">'
+      +byCar[c].map(t=>'<i title="'+FAC_LABEL[t]+'">'+FAC_ICON[t]+'</i>').join('')+'</span>'}
+  return h}
+function facTrainRow(label){
+  let cars='';for(let c=1;c<=6;c++)
+    cars+='<span class="sp-fac-carbox" style="left:'+((c-0.5)/7*100)+'%;width:'+(100/7)+'%">'+c+'<small>号車</small></span>';
+  return '<div class="sp-fac-dlabel">'+esc(label)+'</div><div class="sp-fac-trainrow">'+cars+'</div>'}
+function facDiagram(name,sec,i){
+  const pf=sec.pf||'island',dirs=facDirs(name,sec.line,i);
+  const down=sec.mDown||sec.m,up=sec.mUp||sec.m,split=!!(sec.mDown||sec.mUp);
+  let rows='';
+  if(pf==='single'){
+    rows=facTrainRow(dirs[0]+'／'+dirs[1]+'（同じホーム）')
+      +'<div class="sp-fac-plat2">'+facIcons(down,50)+'</div>';
+  }else if(pf==='side'){
+    rows='<div class="sp-fac-plat2">'+facIcons(down,50)+'</div>'
+      +facTrainRow(dirs[0])+facTrainRow(dirs[1])
+      +'<div class="sp-fac-plat2">'+facIcons(up,50)+'</div>';
+  }else{ // island（未確認も中央ホームで描き、注記で分かるようにする）
+    const icons=split?facIcons(down,26)+facIcons(up,74):facIcons(down,50);
+    rows=facTrainRow(dirs[0])
+      +'<div class="sp-fac-plat2'+(split?' tall':'')+'">'+icons+'</div>'
+      +facTrainRow(dirs[1]);
+  }
+  const pfLabel=sec.pf?FAC_PF_LABEL[sec.pf]:'ホーム形式は未確認';
+  return '<div class="sp-fac-diagram pf-'+pf+'"><div class="sp-fac-pf">'+pfLabel+'</div>'+rows+'</div>'}
 function facHtml(i){
-  const name=M.st[i].name,f=ST_FAC[name]||{n:['設備位置は未確認']};
-  const dirs=i<=6?[['下り','貝塚方面'],['上り','姪浜方面']]
-    :i<=19?[['下り','福岡空港・貝塚方面'],['上り','姪浜・唐津方面']]
-    :[['下り','唐津・西唐津方面'],['上り','姪浜・福岡空港方面']];
-  const iconsFor=marks=>{const byCar={};(marks||[]).forEach(([t,c])=>{(byCar[c]=byCar[c]||[]).push(t)});
-    let icons='';for(const c in byCar){
-      icons+='<span class="sp-fac-ico" style="left:'+Math.max(5,Math.min(95,(c-0.5)/6*100))+'%">'
-        +byCar[c].map(t=>'<i>'+FAC_LABEL[t]+'</i>').join('')+'</span>'}
-    return icons};
-  let train='';for(let c=1;c<=6;c++)train+='<span>'+c+'<small>号車</small></span>';
-  const exit='<div class="sp-fac-exit">出口 EXIT</div>';
-  const tr='<div class="sp-fac-train">'+train+'</div>';
-  const panels=dirs.map(([d, dest],k)=>{
-    const plat='<div class="sp-fac-plat">'+iconsFor((k===0?f.mDown:f.mUp)||f.m)+'</div>';
-    return '<div class="sp-fac-panel"><div class="sp-fac-plabel">'+d+' '+dest+'</div>'
-    +(k===0?exit+plat+tr:tr+plat+exit)+'</div>'}).join('');
-  const srcNote=(f.m||f.mDown)
-    ?'設備位置は公式の乗降位置案内・車内表示図（模式図）から読み取り。出口帯は上下線共通の模式図です'
-    :'設備位置と出口は上下線共通の模式図です';
-  const notes='<div>・'+srcNote+'</div>'+(f.n||[]).map(s=>'<div>・'+esc(s)+'</div>').join('');
+  const name=M.st[i].name,data=facEffective(name),secs=facSections(data);
+  const anyMarks=secs.some(s=>s.m||s.mDown||s.mUp);
+  const body=secs.map(sec=>
+    (secs.length>1?'<div class="sp-fac-line">'+esc(sec.line||'')+'ホーム</div>':'')
+    +facDiagram(name,sec,i)
+    +((sec.n||[]).length?'<div class="sp-fac-note">'+sec.n.map(s=>'<div>・'+esc(s)+'</div>').join('')+'</div>':'')
+  ).join('');
+  const srcNote=anyMarks
+    ?'設備位置は公式の乗降位置案内・車内表示図（模式図）から読み取りです'
+    :'設備位置は上下線共通の模式図です';
+  const notes='<div>・'+srcNote+'</div>'
+    +(secs.some(s=>!s.pf)?'<div>・ホーム形式は未確認です</div>':'')
+    +((data.n||[]).map(s=>'<div>・'+esc(s)+'</div>').join(''));
   const jr=i>19?'<div>・3両編成は編成により号車表記が1〜3／4〜6で、停車位置は未確認（図は6両基準）</div>':'';
+  const legend='<div class="sp-fac-legend">'
+    +['st','ev','esc'].map(t=>'<span>'+FAC_ICON[t]+FAC_LABEL[t]+'</span>').join('')+'</div>';
   return '<div class="sp-fac"><div class="sp-fac-t">階段・EV・ESCの位置（6両編成）</div>'
-    +panels+'<div class="sp-fac-note">'+notes+jr+'</div></div>'}
-function openStPop(i,anchorEl){
-  stPop=i;closeTrPop();
-  stPopAnchor=anchorEl&&anchorEl.querySelector?(anchorEl.querySelector('circle')||anchorEl):anchorEl;
-  const line=i<=6?'箱崎線':i<=19?'空港線':'筑肥線';
-  const el=$('#stpop');
-  el.innerHTML=`<button class="sp-close" type="button" aria-label="閉じる">×</button><div class="sp-name">${esc(M.st[i].name)}駅</div><div class="sp-line">${line}</div><div class="sp-btns"><button type="button" data-sp="tt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>時刻表</button><button type="button" data-sp="hb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3"/><rect x="3" y="6" width="18" height="14" rx="3"/><rect x="5.5" y="8.5" width="3" height="3" rx="1"/><path d="M11 10h.01M13.5 10h.01"/><rect x="15.5" y="8.5" width="3" height="3" rx="1"/><rect x="5.5" y="13" width="4" height="2.6" rx="1.3" fill="currentColor" stroke="none"/><path d="M11 14.3h7.5"/><rect x="5.5" y="16.4" width="4" height="2.6" rx="1.3" fill="currentColor" stroke="none"/><path d="M11 17.7h7.5"/></svg>発車標</button></div>${facHtml(i)}`;
-  el.classList.remove('hide');placeStPop()}
-function closeStPop(){stPop=null;stPopAnchor=null;const el=$('#stpop');if(el)el.classList.add('hide')}
-document.addEventListener('scroll',()=>{if(stPop!=null)closeStPop()},{capture:true,passive:true});
-window.addEventListener('resize',()=>placeStPop());
-$('#stpop').addEventListener('click',e=>{
-  if(e.target.closest('.sp-close')){closeStPop();return}
-  const b=e.target.closest('[data-sp]');if(!b||stPop==null)return;
-  const i=stPop;closeStPop();
+    +legend+body+'<div class="sp-fac-note">'+notes+jr+'</div></div>'}
+function renderStFacSheet(){
+  const i=sh.i,name=M.st[i].name;
+  $('#sh').innerHTML='<div><b style="font-size:19px">'+esc(name)+'駅</b>'
+    +'<div class="sp-line">'+facLines(name,i).join('・')+'</div></div><button id="cls" aria-label="閉じる">×</button>';
+  $('#sb').innerHTML='<div class="sp-btns"><button type="button" data-sp="tt">'
+    +'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>時刻表</button><button type="button" data-sp="hb">'
+    +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3"/><rect x="3" y="6" width="18" height="14" rx="3"/><rect x="5.5" y="8.5" width="3" height="3" rx="1"/><path d="M11 10h.01M13.5 10h.01"/><rect x="15.5" y="8.5" width="3" height="3" rx="1"/><rect x="5.5" y="13" width="4" height="2.6" rx="1.3" fill="currentColor" stroke="none"/><path d="M11 14.3h7.5"/><rect x="5.5" y="16.4" width="4" height="2.6" rx="1.3" fill="currentColor" stroke="none"/><path d="M11 17.7h7.5"/></svg>発車標</button></div>'+facHtml(i);
+  $('#sb').scrollTop=0}
+function openStPop(i){closeTrPop();openSheet({type:'stfac',i})}
+$('#sheet').addEventListener('click',e=>{
+  if(!sh||sh.type!=='stfac')return;
+  const b=e.target.closest('[data-sp]');if(!b)return;
+  const i=sh.i;closeSheet();
   if(b.dataset.sp==='tt'){stI=i;showView('tt','st')}
   else{if(window.hbOpen)hbOpen(hbPhysIdx(i));showView('hb')}});
-document.addEventListener('click',e=>{
-  if(stPop==null)return;
-  if(e.target.closest&&e.target.closest('#stpop,[data-st]'))return;
-  closeStPop()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStPop()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&typeof sh!=='undefined'&&sh&&sh.type==='stfac')closeSheet()});
+// ---- 管理者画面: 駅設備位置の編集（表示タブ） ----
+function facMarksText(marks){
+  return (marks||[]).map(([t,c])=>FAC_LABEL[t]+c).join(' ')}
+function facParseMarks(text){
+  const out=[],re=/(階段|EV|ESC|st|ev|esc)s*([0-9]+(?:.[0-9]+)?)/gi;let m;
+  const key={'階段':'st',ev:'ev',esc:'esc',st:'st'};
+  while((m=re.exec(String(text||'')))){
+    const c=+m[2];if(isFinite(c)&&c>=0&&c<=7)out.push([key[m[1].toLowerCase()]||'st',Math.round(c*10)/10])}
+  return out}
+function facStationNames(){
+  const seen=new Set(),out=[];
+  for(const s of M.st){if(seen.has(s.name))continue;seen.add(s.name);out.push(s.name)}
+  return out}
+function admFacHtml(){
+  const names=facStationNames();
+  if(!adm.facSt||!names.includes(adm.facSt))adm.facSt=names[0];
+  const name=adm.facSt;
+  const ov=adm.draft.stationFacilities&&adm.draft.stationFacilities[name];
+  const data=ov||ST_FAC[name]||{},secs=facSections(data);
+  const pfOpts=v=>'<option value=""'+(!v?' selected':'')+'>(未確認)</option>'
+    +Object.entries(FAC_PF_LABEL).map(([k,l])=>'<option value="'+k+'"'+(v===k?' selected':'')+'>'+l+'</option>').join('');
+  const secHtml=secs.map((sec,si)=>'<div class="ac">'
+    +(secs.length>1?'<b>'+esc(sec.line||'')+'ホーム</b>':'')
+    +'<label class="fl">ホーム形式<select data-fac="'+si+'|pf" aria-label="ホーム形式">'+pfOpts(sec.pf)+'</select></label>'
+    +'<label class="fl">設備（上下共通）<input data-fac="'+si+'|m" value="'+esc(facMarksText(sec.m))+'" placeholder="例 階段2 EV4 ESC5" aria-label="設備（上下共通）"></label>'
+    +'<label class="fl">設備（下り側・方向で違うとき）<input data-fac="'+si+'|mDown" value="'+esc(facMarksText(sec.mDown))+'" placeholder="例 階段5 EV5.8" aria-label="設備（下り側）"></label>'
+    +'<label class="fl">設備（上り側・方向で違うとき）<input data-fac="'+si+'|mUp" value="'+esc(facMarksText(sec.mUp))+'" placeholder="例 階段4.3 EV4.7" aria-label="設備（上り側）"></label>'
+    +'<label class="fl">注記（1行に1つ）<textarea data-fac="'+si+'|n" rows="3" aria-label="注記">'+esc((sec.n||[]).join('\n'))+'</textarea></label>'
+    +'</div>').join('');
+  return '<h3 class="asec">駅設備位置</h3>'
+    +'<p class="mute">駅詳細（在線位置で駅をタップ）に出る階段・EV・ESCの号車位置とホーム形式を駅ごとに変えられます。設備は「階段2 EV4 ESC5」のように書きます（号車は小数も可。1号車より外は0.2、6号車より先は6.4など）。下り側・上り側の両方を入れると方向別の表示になります。保存先は他の設定と同じ line_settings で、保存すると全員に反映されます。未設定の駅は既定値を使います</p>'
+    +'<div class="row" style="flex-wrap:wrap"><select id="facst" data-facst="1" aria-label="駅">'
+    +names.map(n=>'<option'+(n===name?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
+    +(ov?'<span class="mute">この駅は変更済み</span><button data-a="fac-reset">既定値に戻す</button>':'<span class="mute">既定値のまま</span>')
+    +'</div>'+secHtml}
+function facAdmEnsure(){ // 編集を始めた駅は、現在の表示内容を丸ごと設定へ写してから変える
+  const name=adm.facSt;
+  if(!adm.draft.stationFacilities)adm.draft.stationFacilities={};
+  if(!adm.draft.stationFacilities[name])
+    adm.draft.stationFacilities[name]=facNormObj({[name]:clone(ST_FAC[name]||{})})[name]||{};
+  return adm.draft.stationFacilities[name]}
+function facAdmInput(t){
+  if(t.dataset.facst!=null){adm.facSt=t.value;renderAdm();return true}
+  if(t.dataset.fac==null)return false;
+  const [si,field]=t.dataset.fac.split('|');
+  const entry=facAdmEnsure(),secs=facSections(entry),sec=secs[+si];
+  if(!sec)return true;
+  if(field==='pf'){if(t.value)sec.pf=t.value;else delete sec.pf}
+  else if(field==='n'){
+    const n=t.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);
+    if(n.length)sec.n=n;else delete sec.n}
+  else{const marks=facParseMarks(t.value);
+    if(marks.length)sec[field]=marks;else delete sec[field]}
+  adm.dirty=true;renderMsg();return true}
 function trPopHtml(ids){
   const tr=cur[ids[0]];if(!tr)return'';
   const ty=M.types[tr.ty]||{name:'',col:'var(--ink)'},cc=ccol(tr);
@@ -3245,8 +3364,8 @@ function readCfg(text){ // 検証して、使える設定だけを取り出す�
   const res={cfg:null,errors:[],warns:[]},E=res.errors,W=res.warns;let j;
   try{j=JSON.parse(jsonLoose(text))}catch(e){E.push('JSONとして読めません: '+e.message);return res}
   if(!j||typeof j!=='object'||Array.isArray(j)){E.push('最上位は { } の形にしてください');return res}
-  for(const k of Object.keys(j))if(!['segments','types','distances','groups','formationGroups','operations','order','dias','track','stationCoords','dateDias','formationOrder'].includes(k))W.push(`不明な項目「${k}」は無視します`);
-  const cfg={segments:[],types:{},distances:[],distKm:new Map(),common:{operations:[],groups:[],formationGroups:[],order:[]},dias:{},dateDias:{},formationOrder:[],trackLines:[],stationCoords:{}},arr=(o,k)=>o[k]==null?[]:Array.isArray(o[k])?o[k]:(W.push(`${k} は [ ] の形にしてください`),[]);
+  for(const k of Object.keys(j))if(!['segments','types','distances','groups','formationGroups','operations','order','dias','track','stationCoords','dateDias','formationOrder','stationFacilities'].includes(k))W.push(`不明な項目「${k}」は無視します`);
+  const cfg={segments:[],types:{},distances:[],distKm:new Map(),common:{operations:[],groups:[],formationGroups:[],order:[]},dias:{},dateDias:{},formationOrder:[],trackLines:[],stationCoords:{},stationFacilities:{}},arr=(o,k)=>o[k]==null?[]:Array.isArray(o[k])?o[k]:(W.push(`${k} は [ ] の形にしてください`),[]);
   const okName=x=>typeof x==='string'&&x.trim()&&x.length<=60;
   const bucket=()=>({operations:[],groups:[],formationGroups:[],order:[]});
   const parseGroups=(list,arr,lb,kind)=>list.slice(0,100).forEach((g,n)=>{const L=`${lb}[${n+1}]`;
@@ -3321,6 +3440,9 @@ function readCfg(text){ // 検証して、使える設定だけを取り出す�
       if(typeof dn!=='string'||!dn.trim()){W.push(`dateDias「${dt}」: ダイヤ名を書いてください`);continue}
       if(!M.dias.some(d=>d.name===dn))W.push(`dateDias「${dt}」: この路線に「${dn}」というダイヤはありません(設定は残してあります)`);
       cfg.dateDias[dt]=dn.trim()}}
+  if(j.stationFacilities!=null){ // 駅設備位置の上書き(管理者画面で編集)。形が違うものは落として既定値を使う
+    if(typeof j.stationFacilities!=='object'||Array.isArray(j.stationFacilities))W.push('stationFacilities は { } の形にしてください');
+    else cfg.stationFacilities=facNormObj(j.stationFacilities)}
   if(j.dias!=null){ // ダイヤごとの運用設定。知らないダイヤ名でも、設定は残しておく(ダイヤ名が変わっただけかもしれないので)
     if(typeof j.dias!=='object'||Array.isArray(j.dias))W.push('dias は { } の形にしてください');
     else for(const [dn,dv] of Object.entries(j.dias)){
@@ -3394,8 +3516,8 @@ function loadCfg(){
 function cfgTypes(){if(!M.cfg)return;for(const [i,o] of Object.entries(M.cfg.types)){if(o.map===false)hidden.add(+i);if(o.timetable===false)hideTT.add(+i)}}
 const cfgFile=()=>lineFile.replace(/\.oud2?$/i,'')+'.config.json';
 function cfgStatus(){const I=M.cfgInfo||{status:'none'},c=M.cfg;
-  if(I.status==='ok'){const nOp=c.common.operations.length+Object.values(c.dias).reduce((a,b)=>a+b.operations.length,0),nGr=c.common.groups.length+Object.values(c.dias).reduce((a,b)=>a+b.groups.length,0),nFmGr=(c.common.formationGroups||[]).length+Object.values(c.dias).reduce((a,b)=>a+(b.formationGroups||[]).length,0),nTr=(c.trackLines||[]).filter(x=>x).length,nSc=Object.keys(c.stationCoords||{}).length,nDd=Object.keys(c.dateDias||{}).length;
-    return `読み込み済み(線の色 ${c.segments.length}区間、種別 ${Object.keys(c.types).length}、駅間距離 ${c.distances.length}区間、グループ ${nGr}、編成グループ ${nFmGr}、自作の運用 ${nOp}${nDd?`、日付指定 ${nDd}日`:''}${nTr?`、線路の形 ${nTr}線`:''}${nSc?`、駅の位置 ${nSc}駅`:''})`+(I.warns.length?`。確認が必要な点が${I.warns.length}件あります`:'');}
+  if(I.status==='ok'){const nOp=c.common.operations.length+Object.values(c.dias).reduce((a,b)=>a+b.operations.length,0),nGr=c.common.groups.length+Object.values(c.dias).reduce((a,b)=>a+b.groups.length,0),nFmGr=(c.common.formationGroups||[]).length+Object.values(c.dias).reduce((a,b)=>a+(b.formationGroups||[]).length,0),nTr=(c.trackLines||[]).filter(x=>x).length,nSc=Object.keys(c.stationCoords||{}).length,nDd=Object.keys(c.dateDias||{}).length,nFac=Object.keys(c.stationFacilities||{}).length;
+    return `読み込み済み(線の色 ${c.segments.length}区間、種別 ${Object.keys(c.types).length}、駅間距離 ${c.distances.length}区間、グループ ${nGr}、編成グループ ${nFmGr}、自作の運用 ${nOp}${nDd?`、日付指定 ${nDd}日`:''}${nTr?`、線路の形 ${nTr}線`:''}${nSc?`、駅の位置 ${nSc}駅`:''}${nFac?`、駅設備の変更 ${nFac}駅`:''})`+(I.warns.length?`。確認が必要な点が${I.warns.length}件あります`:'');}
   if(I.status==='error')return 'エラーがあり、読み込めませんでした(oud の内容のまま表示しています)';
   if(I.status==='unreadable')return '設定ファイルを取得できませんでした';
   return '設定ファイルはありません(oud の内容のまま表示しています)'}
@@ -3451,6 +3573,10 @@ const CFG_EXAMPLE=String.raw`{
   // "formationOrder": ["25", "26", "01", "02"],
   // 日付ごとのダイヤ指定(特別ダイヤの日など)。日付は YYYY-MM-DD、ダイヤ名は oud のダイヤ名そのもの
   //   指定がある日は、曜日・祝日の自動判定より指定が優先されます
+  // 駅設備位置の上書き(ふつうは管理者画面の「表示」タブで編集します。pf=島式island/対向式side/単式single、m=[種類,号車])
+  // "stationFacilities": {
+  //   "天神": { "pf": "island", "m": [["st",2],["ev",4]], "n": ["注記"] }
+  // },
   // "dateDias": {
   //   "2026-12-31": "土曜",
   //   "2027-01-01": "日曜・祝日"
@@ -3495,6 +3621,7 @@ function admFix(d){ // 画面で扱いやすい形にそろえる。運用の設
     order:(Array.isArray(d.order)?d.order:[]).map(String),
     formationOrder:(Array.isArray(d.formationOrder)?d.formationOrder:[]).map(String),
     dateDias:dd,
+    stationFacilities:facNormObj(d.stationFacilities),
     dias:{}};
   // 旧形式: dia が付いた自作の運用は、そのダイヤのものとして移す(dia はもう要らないので落とす)
   for(const g of arr(d.operations)){const oo=op(g),dn=str(g.dia);
@@ -3822,7 +3949,7 @@ function admFmGrp(){const S=scopeData(adm.draft,adm.scope),G=S.formationGroups,k
 
 // ---- 種別 ----
 const tyKey=i=>M.types.filter(x=>x.name===M.types[i].name).length>1?'#'+i:M.types[i].name;
-function admType(){return `<p class="mute">種別ごとに、走行位置と駅時刻表に出すか、略称と色を決めます</p><table class="atb"><tr><th>種別</th><th>略称</th><th>色</th><th>走行位置</th><th>駅時刻表</th></tr>
+function admType(){return admFacHtml()+'<h3 class="asec">種別</h3>'+`<p class="mute">種別ごとに、走行位置と駅時刻表に出すか、略称と色を決めます</p><table class="atb"><tr><th>種別</th><th>略称</th><th>色</th><th>走行位置</th><th>駅時刻表</th></tr>
   ${M.types.map((t,i)=>{const k=tyKey(i),c=adm.draft.types[k]||{};return `<tr><td>${esc(t.name)}</td><td><input data-ty="${esc(k)}" data-tf="ab" value="${esc(c.ab!=null?c.ab:t.ab0!=null?t.ab0:t.ab)}" maxlength="4" style="width:4.5em" aria-label="${esc(t.name)}の略称"></td><td><input type="color" data-ty="${esc(k)}" data-tf="color" value="${hex6(c.color||t.col0||t.col)}" aria-label="${esc(t.name)}の色"></td><td><input type="checkbox" data-ty="${esc(k)}" data-tf="map"${c.map===false?'':' checked'} aria-label="${esc(t.name)}を走行位置に出す"></td><td><input type="checkbox" data-ty="${esc(k)}" data-tf="timetable"${c.timetable===false?'':' checked'} aria-label="${esc(t.name)}を駅時刻表に出す"></td></tr>`}).join('')}</table>`}
 function tyChange(el){const k=el.dataset.ty,tf=el.dataset.tf,t=M.types.find((_,j)=>tyKey(j)===k),T=adm.draft.types,c=T[k]=T[k]&&typeof T[k]==='object'?T[k]:{};
   if(tf==='map'){if(el.checked)delete c.map;else c.map=false}
@@ -3851,6 +3978,10 @@ function admClean(draft){ // 保存する形に整える。列車の入ってい
   if(!d.order.length)delete d.order;
   d.formationOrder=[...new Set((d.formationOrder||[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))];
   if(!d.formationOrder.length)delete d.formationOrder;
+  d.stationFacilities=facNormObj(d.stationFacilities);
+  for(const k of Object.keys(d.stationFacilities)) // 既定値に戻した駅は設定に残さない
+    if(JSON.stringify(d.stationFacilities[k])===JSON.stringify(facNormObj({[k]:ST_FAC[k]})[k]))delete d.stationFacilities[k];
+  if(!Object.keys(d.stationFacilities).length)delete d.stationFacilities;
   const dias={};for(const [dn,b] of Object.entries(d.dias||{})){
     const ops=cleanOps(b.operations,dn);ops.forEach(o=>{if(!o.group)delete o.group});
     const grps=(b.groups||[]).filter(g=>g.name);grps.forEach(g=>{if(!g.match)delete g.match});
@@ -3878,6 +4009,7 @@ $('#adm').addEventListener('click',async e=>{
   const base=l&&/^(operations|groups|formationGroups|order)\b/.test(l)?scopeData(D,adm.scope):D; // 運用・編成グループの設定は、選んだスコープ(ダイヤ)の中で扱う
   switch(a){
     case 'back':showView('roster');return;
+    case 'fac-reset':if(adm.draft.stationFacilities)delete adm.draft.stationFacilities[adm.facSt];rerender();return;
     case 'scope':adm.scope=t.dataset.s;renderAdm();return;
     case 'add':getP(base,l).push(ADM_NEW[l]());rerender();return;
     case 'del':getP(base,l).splice(i,1);rerender();return;
@@ -3923,7 +4055,7 @@ $('#adm').addEventListener('click',async e=>{
     case 'car-up':if(swap(adm.fm.cars,i,i-1))renderAdm();return;
     case 'car-down':if(swap(adm.fm.cars,i,i+1))renderAdm();return}
 });
-const admInput=e=>{if(!adm)return;const t=e.target;
+const admInput=e=>{if(!adm)return;const t=e.target;if(facAdmInput(t))return;
   if(t.dataset.dk!=null){const [from,to]=t.dataset.dk.split('|'),v=parseFloat(t.value),D=adm.draft.distances||(adm.draft.distances=[]),ex=D.findIndex(x=>x.from===from&&x.to===to);
     if(isFinite(v)&&v>0){const km=Math.round(v*10)/10;if(ex>=0)D[ex].km=km;else D.push({from,to,km})}
     else if(ex>=0)D.splice(ex,1);
