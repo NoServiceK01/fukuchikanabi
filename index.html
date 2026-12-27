@@ -4981,14 +4981,14 @@ function directionParts(dep, station) {
   // 方面案内（実物の付帯案内文面と表示駅。ストリップで確定）。
   // 博多行・福岡空港行とも「博多方面にまいります」で、中洲川端と
   // 天神〜姪浜（11〜18）で確認できる（博多・祇園・東比恵では空白）。
-  // 貝塚行は駅で文面が違い、室見〜赤坂（12〜17）では「博多方面に
-  // まいります」、天神・姪浜では「博多、福岡空港方面には行きません」
-  // （境界は資料から確定できないため、確認できた駅範囲で分ける）。
+  // 貝塚行は天神〜姪浜（11〜18）で「博多、福岡空港方面には行きません」。
+  // 室見〜赤坂（12〜17、3色LED駅）も同じ文面にする（2026-12-27
+  // ユーザー指定「貝塚行なのに博多方面に行くってでてるから行きません
+  // にしてほしい」。従来は資料の読み取りでこの範囲だけ「博多方面に
+  // まいります」にしていた）。
   // 姪浜行は備考欄が空白で、「唐津方面には行きません」は資料に無い。
-  if (dep.dest === 0 && (station === 11 || station === 18))
+  if (dep.dest === 0 && station >= 11 && station <= 18)
     parts.push("博多、福岡空港方面には行きません。");
-  else if (dep.dest === 0 && station >= 12 && station <= 17)
-    parts.push("この電車は、博多方面にまいります。");
   else if ((dep.dest === 7 || dep.dest === 9) &&
            (station === 6 || (station >= 11 && station <= 18)))
     parts.push("この電車は、博多方面にまいります。");
@@ -5004,11 +5004,10 @@ function infoText(dep, station) { return infoParts(dep, station).join(""); }
 function infoPartsEn(dep, station) {
   if (dep.ty === 5) return []; // 回送テロップは英語表示中も日本語のまま
   const parts = [];
-  if (dep.dest === 0 && (station === 11 || station === 18))
+  if (dep.dest === 0 && station >= 11 && station <= 18)
     parts.push("It does not go to Hakata or Fukuokakuko (Airport).");
-  else if ((dep.dest === 0 && station >= 12 && station <= 17) ||
-           ((dep.dest === 7 || dep.dest === 9) &&
-            (station === 6 || (station >= 11 && station <= 18))))
+  else if ((dep.dest === 7 || dep.dest === 9) &&
+           (station === 6 || (station >= 11 && station <= 18)))
     parts.push("This train goes toward Hakata.");
   return parts;
 }
